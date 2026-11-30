@@ -58,52 +58,58 @@ const initials = (name: string) =>
 
 function LeaderCard({ leader }: { leader: Leader }) {
   return (
-    <li className="flex flex-col gap-6 bg-white border border-[rgba(189,196,200,0.4)] rounded-[4px] p-6 sm:p-10">
-      <div className="flex items-center gap-5">
+    <li className="flex flex-col bg-[#10181c] border border-[#253035] overflow-hidden">
+      <div className="relative w-full aspect-[4/3] bg-[#080f12] border-b border-[#253035] overflow-hidden">
         {leader.photo ? (
           <Image
             src={leader.photo.src}
             alt={leader.photo.alt}
-            width={80}
-            height={80}
-            className="size-20 rounded-full object-cover"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-top"
           />
         ) : (
           <span
-            className="size-20 shrink-0 rounded-full bg-[#080f12] text-[#f5f6f6] flex items-center justify-center type-h3 tracking-[0.04em]"
+            className="w-full h-full flex items-center justify-center type-hero text-[#f5f6f6]"
             aria-hidden="true"
           >
             {initials(leader.name)}
           </span>
         )}
-        <div className="flex flex-col gap-1">
-          <h3 className="type-h3 text-[#080f12]">{leader.name}</h3>
-          <p className="type-small text-[#e22328] font-medium">{leader.title}</p>
-        </div>
-        {leader.linkedin && (
-          <a
-            href={leader.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${leader.name} on LinkedIn`}
-            className="ml-auto text-[#080f12] hover:text-[#e22328]"
-          >
-            in
-          </a>
-        )}
       </div>
-      <blockquote className="border-l-2 border-[#e22328] pl-5">
-        <p className="type-body-lg text-[#2f3639]">&ldquo;{leader.quote.replace(/^"|"$/g, "")}&rdquo;</p>
-      </blockquote>
-      <div className="flex flex-col gap-3 border-t border-[rgba(189,196,200,0.4)] pt-5">
-        <p className="type-eyebrow text-[#7f8a91]">Professional Focus</p>
-        <ul className="flex flex-wrap gap-2">
-          {leader.focus.map((f) => (
-            <li key={f} className="rounded-[2px] border border-[#d5dadc] bg-[#f4f5f7] px-3 py-1 type-caption text-[#080f12]">
-              {f}
-            </li>
-          ))}
-        </ul>
+      <div className="flex flex-col gap-6 p-6 sm:p-10 flex-1 justify-between">
+        <div className="flex flex-col gap-5">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <h3 className="type-h3 text-[#f5f6f6]">{leader.name}</h3>
+              <p className="type-small text-[#e22328] font-medium">{leader.title}</p>
+            </div>
+            {leader.linkedin && (
+              <a
+                href={leader.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${leader.name} on LinkedIn`}
+                className="text-[#f5f6f6] hover:text-[#e22328]"
+              >
+                in
+              </a>
+            )}
+          </div>
+          <blockquote className="border-l-2 border-[#e22328] pl-5">
+            <p className="type-body-lg text-[#bdc4c8]">&ldquo;{leader.quote.replace(/^"|"$/g, "")}&rdquo;</p>
+          </blockquote>
+        </div>
+        <div className="flex flex-col gap-3 border-t border-[#253035] pt-5">
+          <p className="type-eyebrow text-[#7f8a91]">Professional Focus</p>
+          <ul className="flex flex-wrap gap-2">
+            {leader.focus.map((f) => (
+              <li key={f} className="border border-[#253035] bg-[#080f12] px-3 py-1 type-caption text-[#f5f6f6]">
+                {f}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </li>
   );
@@ -120,48 +126,20 @@ export default function AboutPage() {
         ]}
       />
       <div className="relative w-full min-h-screen bg-[#080f12]">
-        {/* Hero: our approach + four pillars */}
+        {/* 1. Vision: today, tomorrow, future */}
         <CompanyHero
-          id="approach"
-          ariaLabel="Our approach"
-          eyebrow={ABOUT_HERO.eyebrow}
+          id="vision"
+          ariaLabel="Vision"
           crumbs={[{ label: "Home", href: "/" }, { label: "Company", href: "/about" }, { label: "About Us" }]}
-          title={ABOUT_HERO.title}
-          intro={ABOUT_HERO.intro}
+          title="About Us"
         >
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
-            {ABOUT_PILLARS.map((p, i) => (
-              <li
-                key={p.title}
-                className="flex flex-col gap-5 bg-[#10181c] border border-[#253035] rounded-[4px] p-6 lg:p-[29px]"
-              >
-                <span className="type-h3 text-[#e22328]">{pad(i + 1)}</span>
-                <div className="flex flex-col gap-2">
-                  <h2 className="type-body font-bold tracking-[0.04em] text-[#f5f6f6]">{p.title}</h2>
-                  <p className="type-small text-[#bdc4c8]">{p.body}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </CompanyHero>
-
-        {/* Mission */}
-        <CompanySection tone="light" id="mission" ariaLabel="Mission">
-          <div className="flex flex-col gap-6 lg:gap-8">
-            <p className="type-eyebrow text-[#e22328]">{MISSION.heading}</p>
-            <h2 className="max-w-[1100px] type-hero text-[#080f12]">{MISSION.statement}</h2>
-          </div>
-        </CompanySection>
-
-        {/* Vision: today, tomorrow, future */}
-        <CompanySection tone="dark" id="vision" ariaLabel="Vision">
-          <div className="flex flex-col gap-10 lg:gap-14">
-            <h2 className="type-h2 text-[#f5f6f6]">{VISION.heading}</h2>
+          <div className="flex flex-col gap-6">
+            <p className="type-eyebrow text-[#e22328]">{VISION.heading}</p>
             <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
               {VISION.steps.map((step, i) => (
                 <li
                   key={step.stage}
-                  className="relative flex flex-col gap-6 bg-[#10181c] border border-[#253035] rounded-[4px] p-6 lg:p-10"
+                  className="relative flex flex-col gap-6 bg-[#10181c] border border-[#253035] p-6 lg:p-10"
                 >
                   <div className="flex items-center gap-3">
                     <span className="type-eyebrow text-[#e22328]">
@@ -174,15 +152,48 @@ export default function AboutPage() {
               ))}
             </ol>
           </div>
+        </CompanyHero>
+
+        {/* 2. Mission */}
+        <CompanySection tone="light" id="mission" ariaLabel="Mission">
+          <div className="flex flex-col gap-6 lg:gap-8">
+            <p className="type-eyebrow text-[#e22328]">{MISSION.heading}</p>
+            <h2 className="max-w-[1100px] type-hero text-[#080f12]">{MISSION.statement}</h2>
+          </div>
         </CompanySection>
 
-        {/* Leadership */}
-        <CompanySection tone="light" id="leadership" ariaLabel="Leadership">
+        {/* 3. Leadership */}
+        <CompanySection tone="dark" id="leadership" ariaLabel="Leadership">
           <div className="flex flex-col gap-10 lg:gap-14">
-            <h2 className="type-h2 text-[#080f12]">{LEADERSHIP_HEADING}</h2>
+            <h2 className="type-h2 text-[#f5f6f6]">{LEADERSHIP_HEADING}</h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
               {LEADERS.map((l) => (
                 <LeaderCard key={l.name} leader={l} />
+              ))}
+            </ul>
+          </div>
+        </CompanySection>
+
+        {/* 4. Our Approach + four pillars */}
+        <CompanySection tone="light" id="approach" ariaLabel="Our approach">
+          <div className="flex flex-col gap-10 lg:gap-14">
+            <div className="flex flex-col gap-5 max-w-[820px]">
+              <p className="type-eyebrow text-[#e22328]">{ABOUT_HERO.eyebrow}</p>
+              <h2 className="type-hero text-[#080f12]">{ABOUT_HERO.title}</h2>
+              <p className="type-body-lg text-[#4b5563]">{ABOUT_HERO.intro}</p>
+            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+              {ABOUT_PILLARS.map((p, i) => (
+                <li
+                  key={p.title}
+                  className="flex flex-col gap-5 bg-[#f9fafb] border border-[#e5e7eb] p-6 lg:p-[29px]"
+                >
+                  <span className="type-h3 text-[#e22328]">{pad(i + 1)}</span>
+                  <div className="flex flex-col gap-2">
+                    <h3 className="type-body font-bold tracking-[0.04em] text-[#080f12]">{p.title}</h3>
+                    <p className="type-small text-[#4b5563]">{p.body}</p>
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
@@ -212,16 +223,16 @@ export default function AboutPage() {
         </CompanySection>
 
         {/* Partners (kept from the previous page) */}
-        <CompanySection tone="dark" id="partners" ariaLabel="Global strategic partners" className="scroll-mt-28">
+        <CompanySection tone="light" id="partners" ariaLabel="Global strategic partners" className="scroll-mt-28">
           <div className="flex flex-col gap-8 lg:gap-12">
             <div className="flex flex-col gap-3">
               <p className="type-eyebrow text-[#e22328]">Global Alliances</p>
-              <h2 className="type-h2 text-[#f5f6f6]">Strategic Partners &amp; Collaborators</h2>
-              <p className="type-body-lg text-[#bdc4c8] max-w-[800px]">
+              <h2 className="type-h2 text-[#080f12]">Strategic Partners &amp; Collaborators</h2>
+              <p className="type-body-lg text-[#4b5563] max-w-[800px]">
                 We collaborate with premier international defence innovators, integrating battle-proven capabilities with sovereign Make-in-India systems.
               </p>
             </div>
-            <div className="w-full bg-white/[0.04] backdrop-blur-md p-3 sm:p-4 rounded-[4px] border border-white/10 shadow-2xl">
+            <div className="w-full bg-[#f6f7f9] p-3 sm:p-4 border border-[#e5e7eb]">
               <ul
                 className="rounded-[2px] bg-[#f6f7f9] p-4 sm:p-6 lg:p-8 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3 sm:gap-4 lg:gap-[14px]"
                 aria-label="Global defence and technology partners"

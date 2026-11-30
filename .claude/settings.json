@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "ClaudeInChromeDomain(6d875e3d.rayonix-site.pages.dev)",
+      "mcp__claude-in-chrome__browser_batch",
+      "ClaudeInChromeDomain(localhost:3100)",
+      "ClaudeInChromeDomain(22579933.rayonix-site.pages.dev)",
+      "mcp__claude-in-chrome__tabs_create_mcp",
+      "ClaudeInChromeDomain(localhost:3123)",
+      "ClaudeInChromeDomain(localhost:3000)"
+    ]
+  }
+}

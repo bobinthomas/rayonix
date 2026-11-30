@@ -75,7 +75,10 @@ const config: Config = {
         "hairline-accent": "inset 0 0 0 1px rgba(226, 35, 40, 0.3)",
       },
       transitionTimingFunction: {
-        apple: "cubic-bezier(0.16, 1, 0.3, 1)",
+        apple: "var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))",
+        "ease-out-strong": "var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1))",
+        "ease-in-out-strong": "var(--ease-in-out, cubic-bezier(0.77, 0, 0.175, 1))",
+        drawer: "var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1))",
       },
     },
   },

@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Image from "next/image";
 import { BreadcrumbSchema } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Breadcrumb } from "@/components/company/ui";
 import ContactTeaser from "@/components/company/ContactTeaser";
+import Reveal from "@/components/ui/Reveal";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 import { ECOSYSTEM_COMPANIES, ECOSYSTEM_HUB } from "@/content/ecosystem";
 import { contactHref } from "@/content/site";
+
+const ECOSYSTEM_IMAGES: Record<(typeof ECOSYSTEM_COMPANIES)[number]["slug"], string> = {
+  "x-labs": "/assets/ecosystem-x-labs.png",
+  "nexr-optronics": "/assets/ecosystem-nexr.png",
+  "mcray-xtend": "/assets/ecosystem-mcray-xtend.png",
+};
 
 export const metadata: Metadata = pageMetadata({
   title: ECOSYSTEM_HUB.seo.title,
@@ -24,33 +31,65 @@ export default function EcosystemPage() {
         ]}
       />
       <div className="relative w-full min-h-screen bg-[#080f12] text-[#f5f6f6]">
-        <section aria-label="Ecosystem" className="pt-28 sm:pt-32 pb-16 lg:pb-24">
-          <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-10 lg:gap-14">
+        <section aria-label="Ecosystem Header" className="bg-[#080f12] text-[#f5f6f6] pt-28 sm:pt-32 pb-14 lg:pb-20">
+          <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-8">
             <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Ecosystem" }]} />
             <TransformingHeading as="h1" text={ECOSYSTEM_HUB.heading} className="type-hero text-[#f5f6f6]" />
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-              {ECOSYSTEM_COMPANIES.map((c) => (
-                <li key={c.slug} className="flex">
-                  <Link
-                    href={`/ecosystem/${c.slug}`}
-                    prefetch={false}
-                    className="group flex flex-col justify-between gap-10 w-full bg-[#10181c] border border-[#253035] rounded-[4px] p-6 lg:p-8 transition-colors hover:border-[#e22328]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328]"
-                  >
-                    <div className="flex flex-col gap-4">
-                      <span className="type-h3 text-[#e22328]">{c.number}</span>
-                      <h2 className="type-h2 text-[#f5f6f6]">{c.name}</h2>
-                      <p className="type-statement text-[#bdc4c8]">{c.headline}</p>
-                      <p className="type-body text-[#7f8a91]">{c.intro}</p>
-                    </div>
-                    <span className="type-cta text-[#e22328] group-hover:underline underline-offset-4">
-                      Explore {c.name} <span aria-hidden="true">→</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
+
+        {ECOSYSTEM_COMPANIES.map((c, index) => {
+          const isDark = index % 2 === 1;
+          const isReversed = index % 2 === 1;
+          const imageSrc = ECOSYSTEM_IMAGES[c.slug];
+
+          return (
+            <section
+              key={c.slug}
+              aria-label={c.name}
+              className={`w-full py-14 lg:py-24 ${
+                isDark ? "bg-[#080f12] text-[#f5f6f6]" : "bg-white text-[#080f12]"
+              }`}
+            >
+              <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8">
+                <Reveal delay={index * 0.08}>
+                  <article className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div
+                      className={`lg:col-span-6 flex flex-col gap-5 ${
+                        isReversed ? "lg:order-2 lg:pl-6" : "lg:order-1 lg:pr-6"
+                      }`}
+                    >
+                      <span className="type-h3 text-[#e22328]">{c.number}</span>
+                      <h2 className={`type-h2 ${isDark ? "text-[#f5f6f6]" : "text-[#080f12]"}`}>{c.name}</h2>
+                      <p className={`type-statement ${isDark ? "text-[#bdc4c8]" : "text-[#374151]"}`}>{c.headline}</p>
+                      <p className={`type-body max-w-[54ch] ${isDark ? "text-[#7f8a91]" : "text-[#4b5563]"}`}>
+                        {c.intro}
+                      </p>
+                    </div>
+
+                    <div className={`lg:col-span-6 ${isReversed ? "lg:order-1" : "lg:order-2"}`}>
+                      <div
+                        className={`relative w-full aspect-[16/10] overflow-hidden border ${
+                          isDark ? "border-[#253035] bg-[#10181c]" : "border-[#e5e7eb] bg-[#f9fafb]"
+                        }`}
+                      >
+                        <Image
+                          src={imageSrc}
+                          alt={`${c.name} — ${c.headline}`}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 50vw"
+                          className="object-cover"
+                          priority={index === 0}
+                        />
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              </div>
+            </section>
+          );
+        })}
+
         <ContactTeaser href={contactHref("partnerships")} />
       </div>
     </>

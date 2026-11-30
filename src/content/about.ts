@@ -57,20 +57,20 @@ export const LEADERSHIP_HEADING = "Leadership";
 /** Order as given in the client content. */
 export const LEADERS: Leader[] = [
   {
-    name: "AMIT PANDE",
-    title: "Co-Founder | Managing Director",
-    quote: "The future belongs to organizations that anticipate change and build ecosystems ready to evolve.",
-    focus: ["Defence", "Strategy", "Execution"],
-    photo: null, // TODO_CONTENT: leader photo
-    linkedin: null, // TODO_CONTENT: leader LinkedIn URL
-  },
-  {
     name: "RAVI JANARTHANAN",
     // A press release uses "Founder, Defence Systems Architect & Strategic Engagement"; the client content says "Founder".
     title: "Founder",
     quote: "Technology creates its greatest value when it works as an ecosystem.",
     focus: ["Founder", "Entrepreneur", "Defence Innovator", "Investor"],
-    photo: null, // TODO_CONTENT: leader photo
+    photo: { src: "/assets/ravi-janarthanan.png", alt: "Ravi Janarthanan, Founder" },
+    linkedin: null, // TODO_CONTENT: leader LinkedIn URL
+  },
+  {
+    name: "AMIT PANDE",
+    title: "Co-Founder | Managing Director",
+    quote: "The future belongs to organizations that anticipate change and build ecosystems ready to evolve.",
+    focus: ["Defence", "Strategy", "Execution"],
+    photo: { src: "/assets/amit-pande.png", alt: "Amit Pande, Co-Founder | Managing Director" },
     linkedin: null, // TODO_CONTENT: leader LinkedIn URL
   },
 ];

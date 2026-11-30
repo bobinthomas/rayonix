@@ -9,9 +9,9 @@ export const COMPANY_MENU: NavGroup[] = [
     id: "about",
     label: "About Us",
     items: [
-      { title: "Mission", description: "To build integrated, mission-ready defence capabilities", href: "/about#mission" },
       { title: "Vision", description: "Technology transfer today. Local manufacturing tomorrow.", href: "/about#vision" },
-      { title: "Leadership", description: "Amit Pande and Ravi Janarthanan", href: "/about#leadership" },
+      { title: "Mission", description: "To build integrated, mission-ready defence capabilities", href: "/about#mission" },
+      { title: "Leadership", description: "Ravi Janarthanan and Amit Pande", href: "/about#leadership" },
     ],
   },
   {
