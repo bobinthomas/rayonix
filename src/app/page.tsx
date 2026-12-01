@@ -15,7 +15,8 @@ const BeyondIntegrationSection = dynamic(() => import("@/components/home/BeyondI
 const GlobalPartnershipSection = dynamic(() => import("@/components/home/GlobalPartnershipSection"));
 const ExploreSection = dynamic(() => import("@/components/home/ExploreSection"));
 
-export const revalidate = 86400; // Static edge caching with on-demand revalidation
+export const runtime = "edge";
+export const revalidate = 0;
 
 export const metadata: Metadata = {
   alternates: {
