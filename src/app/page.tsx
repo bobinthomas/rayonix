@@ -4,7 +4,7 @@ import { OrganizationSchema, WebSiteSchema } from "@/lib/seo/json-ld";
 import HeroSection from "@/components/home/HeroSection";
 import BattlespaceSection from "@/components/home/BattlespaceSection";
 import FieldDroneBanner from "@/components/home/FieldDroneBanner";
-import ContactTeaser from "@/components/company/ContactTeaser";
+import LetsTalkSection from "@/components/home/LetsTalkSection";
 import Reveal from "@/components/ui/Reveal";
 import { getHomepageNews } from "@/lib/cms";
 
@@ -75,7 +75,7 @@ export default async function HomePage() {
         <Reveal><ExploreSection stories={homepageStories} /></Reveal>
 
         {/* 10 · Closing band: Let's Start a Conversation */}
-        <Reveal><ContactTeaser /></Reveal>
+        <Reveal><LetsTalkSection /></Reveal>
       </main>
     </>
   );
