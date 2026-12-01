@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BreadcrumbSchema, ArticleSchema } from "@/lib/seo/json-ld";
@@ -62,6 +63,18 @@ export default async function NewsArticlePage({ params }: Props) {
         <CompanySection tone="light" ariaLabel="Article">
           <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
             <div className="lg:col-span-8 flex flex-col gap-6">
+              {story.image?.src && (
+                <div className="relative w-full aspect-[16/9] overflow-hidden border border-[#d5dadc] bg-[#f9fafb]">
+                  <Image
+                    src={story.image.src}
+                    alt={story.image.alt || story.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+              )}
               {body.map((p) => (
                 <p key={p} className="type-body-lg text-[#2f3639]">
                   {p}
