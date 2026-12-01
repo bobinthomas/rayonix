@@ -91,7 +91,7 @@ export default function NewsCard({
                   aria-hidden="true"
                 />
                 <span className="relative z-10 text-[#e22328] group-hover/btn:text-white transition-colors duration-300 font-medium">
-                  {btn.label}
+                  Read more
                 </span>
                 <span
                   className="relative z-10 shrink-0 w-[15px] h-[18px] flex items-center justify-center"

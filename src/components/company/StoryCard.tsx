@@ -14,7 +14,7 @@ export default function StoryCard({
   const date = formatNewsDate(story.date);
   const main = storyHref(story);
   const buttons = story.buttons.length
-    ? story.buttons
+    ? story.buttons.map((b) => ({ ...b, label: "Read more" }))
     : main
     ? [{ label: "Read more", href: main.href, external: main.external }]
     : [];
