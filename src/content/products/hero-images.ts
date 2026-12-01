@@ -21,14 +21,14 @@ export const heroImages: Record<string, ProductImage> = {
   "/surface/detect/optical-radar": { src: "/assets/banners/surface-detect-optical-radar.webp", alt: "Optical Radar banner" },
   "/surface/detect/polarimetric": { src: "/assets/banners/surface-detect-polarimetric.webp", alt: "Polarimetric Thermal Imaging banner" },
   "/surface/respond/weapons-tactical": { src: "/assets/banners/surface-respond-weapons-tactical.webp", alt: "Weapons & Tactical Systems banner" },
-  "/surface/respond/drone-response": { src: "/assets/banners/surface-respond-drone-response.webp", alt: "Autonomous Drone Response banner" },
+  "/surface/respond/drone-response": { src: "/assets/banners/surface-respond-drone-response.png", alt: "Autonomous Drone Response banner" },
   "/surface/respond/non-lethal": { src: "/assets/banners/surface-respond-non-lethal.webp", alt: "Non-Lethal Response Systems banner" },
   "/surface/respond/ugv": { src: "/assets/banners/surface-respond-ugv.webp", alt: "Unmanned Ground Systems banner" },
 
   // Aerial
   "/aerial/decide": { src: "/assets/banners/subsurface-decide.webp", alt: "Command & Intelligence banner" },
   "/aerial/detect/optical-radar": { src: "/assets/banners/aerial-detect-optical-radar.webp", alt: "Optical Radar banner" },
-  "/aerial/detect/polarimetric": { src: "/assets/banners/aerial-detect-polarimetric.webp", alt: "Polarimetric Thermal Imaging banner" },
+  "/aerial/detect/polarimetric": { src: "/assets/banners/aerial-detect-polarimetric.png", alt: "Polarimetric Thermal Imaging banner" },
   "/aerial/detect/lidar": { src: "/assets/banners/aerial-detect-lidar.webp", alt: "LiDAR banner" },
   "/aerial/detect/rf-gnss": { src: "/assets/banners/aerial-detect-rf-gnss.webp", alt: "RF & GNSS banner" },
   "/aerial/detect/acoustic": { src: "/assets/banners/aerial-detect-acoustic.webp", alt: "Acoustic Sensing banner" },
