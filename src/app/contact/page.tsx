@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { BreadcrumbSchema } from "@/lib/seo/json-ld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { CompanyHero } from "@/components/company/ui";
 import ContactForm from "@/components/contact/ContactForm";
 import GlobalPresence from "@/components/contact/GlobalPresence";
-import BuildWithUsBand from "@/components/company/BuildWithUsBand";
 import { CONTACT_PAGE } from "@/content/contact";
 import { CONTACT, OFFICES } from "@/content/site";
 
@@ -17,53 +17,50 @@ export const metadata: Metadata = pageMetadata({
 
 function ContactDetails() {
   const india = OFFICES.find((o) => o.id === "india");
+  const directionsUrl =
+    "https://www.google.com/maps/search/?api=1&query=Plot+89+4th+Floor+Sector+44+Gurugram+122003+India";
+
   return (
     <aside aria-label="Contact details" className="flex flex-col gap-6 bg-[#10181c] border border-[#253035] rounded-[4px] p-6 sm:p-8">
-      <h2 className="type-h3 text-[#f5f6f6]">Reach us directly</h2>
-      <dl className="flex flex-col gap-5 type-body">
-        <div className="flex flex-col gap-1">
-          <dt className="type-eyebrow text-[#7f8a91]">Email</dt>
-          <dd>
-            <a href={`mailto:${CONTACT.email}`} className="text-[#f5f6f6] hover:text-[#e22328] underline-offset-4 hover:underline">
-              {CONTACT.email}
-            </a>
-          </dd>
-        </div>
-        <div className="flex flex-col gap-1">
-          <dt className="type-eyebrow text-[#7f8a91]">Phone</dt>
-          <dd>
-            <a href={CONTACT.phoneHref} className="text-[#f5f6f6] hover:text-[#e22328] underline-offset-4 hover:underline">
-              {CONTACT.phoneDisplay}
-            </a>
-          </dd>
-        </div>
-        {india && (
-          <div className="flex flex-col gap-1">
-            <dt className="type-eyebrow text-[#7f8a91]">Headquarters</dt>
-            <dd className="text-[#bdc4c8]">
-              {india.entity}
-              <br />
-              {india.address}
-            </dd>
+      <h2 className="type-h3 text-[#f5f6f6]">Get in Touch</h2>
+
+      <div className="flex flex-col gap-4 type-body">
+        <a
+          href={`mailto:${CONTACT.email}`}
+          className="inline-flex items-center gap-3 text-[#bdc4c8] hover:text-[#f5f6f6] transition-colors"
+        >
+          <Mail className="size-4 shrink-0 text-[#e22328]" aria-hidden="true" />
+          <span>{CONTACT.email}</span>
+        </a>
+        <a
+          href={CONTACT.phoneHref}
+          className="inline-flex items-center gap-3 text-[#bdc4c8] hover:text-[#f5f6f6] transition-colors"
+        >
+          <Phone className="size-4 shrink-0 text-[#e22328]" aria-hidden="true" />
+          <span>{CONTACT.phoneDisplay}</span>
+        </a>
+      </div>
+
+      {india && (
+        <div className="flex flex-col gap-4 border-t border-[#253035] pt-6">
+          <div className="inline-flex items-center gap-3">
+            <MapPin className="size-4 shrink-0 text-[#e22328]" aria-hidden="true" />
+            <h3 className="type-body font-semibold text-[#f5f6f6]">Headquarters</h3>
           </div>
-        )}
-        <div className="flex flex-col gap-1">
-          <dt className="type-eyebrow text-[#7f8a91]">LinkedIn</dt>
-          <dd>
-            <a
-              href={CONTACT.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#f5f6f6] hover:text-[#e22328] underline-offset-4 hover:underline"
-            >
-              Rayonix on LinkedIn
-            </a>
-          </dd>
+          <div className="flex flex-col gap-1 type-body text-[#bdc4c8]">
+            <p className="font-semibold text-[#f5f6f6]">{india.entity}</p>
+            <p>{india.address}</p>
+          </div>
+          <a
+            href={directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 type-cta text-[#e22328] underline-offset-4 hover:underline"
+          >
+            Get Directions <span aria-hidden="true">↗</span>
+          </a>
         </div>
-      </dl>
-      <a href="#global-presence" className="type-cta text-[#e22328] underline-offset-4 hover:underline">
-        See all offices
-      </a>
+      )}
     </aside>
   );
 }
@@ -97,8 +94,6 @@ export default function ContactPage() {
             </div>
           </div>
         </CompanyHero>
-
-        <BuildWithUsBand />
 
         <GlobalPresence />
 

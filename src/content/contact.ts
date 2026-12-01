@@ -13,7 +13,7 @@ export const CONTACT_PAGE = {
   intro:
     "Have a mission to discuss, a partnership to explore or a capability requirement to address? Connect with our team to explore how we can work together.",
   messagePlaceholder: "Tell us how we can help.",
-  submit: "Send enquiry",
+  submit: "Send Enquiry",
   closing: {
     heading: "Every Mission Begins with a Conversation.",
     line: "Let's connect. Let's collaborate. Let's build what's next.",
@@ -30,10 +30,10 @@ export const CONTACT_FIELDS = {
   email: "Business Email",
   /** Label used instead of "Business Email" when the subject is Careers. */
   emailCareers: "Email",
-  company: "Company / Organisation",
-  phone: "Phone Number",
+  company: "Organisation",
+  phone: "Phone (Optional)",
   linkedin: "LinkedIn Profile (Optional)",
-  subject: "Subject",
+  subject: "Nature of Enquiry",
   message: "Message",
   consent: "I agree to Rayonix processing my details to respond to this enquiry, as described in the",
 };

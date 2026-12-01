@@ -16,7 +16,7 @@ export default function StoryCard({
   const buttons = story.buttons.length
     ? story.buttons
     : main
-    ? [{ label: story.kind === "coverage" ? `Read in ${story.source ?? "the publication"}` : "Read the Announcement", href: main.href, external: main.external }]
+    ? [{ label: "Read more", href: main.href, external: main.external }]
     : [];
 
   return (

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import CTAButton from "@/components/ui/CTAButton";
 import { CONTACT_FIELDS, CONTACT_PAGE } from "@/content/contact";
@@ -306,9 +305,8 @@ export default function ContactForm() {
 
         <Field
           id="phone"
-          label={`${CONTACT_FIELDS.phone} (Optional)`}
+          label={CONTACT_FIELDS.phone}
           error={errors.phone}
-          hint="Include the country code, e.g. +91."
         >
           <input
             id="phone"
@@ -316,9 +314,8 @@ export default function ContactForm() {
             type="tel"
             autoComplete="tel"
             inputMode="tel"
-            placeholder="+91"
             aria-invalid={!!errors.phone}
-            aria-describedby={describedBy("phone", true)}
+            aria-describedby={describedBy("phone")}
             value={values.phone}
             onChange={(e) => set("phone", e.target.value)}
             disabled={busy}
@@ -326,54 +323,38 @@ export default function ContactForm() {
           />
         </Field>
 
-        <Field id="linkedin" label={CONTACT_FIELDS.linkedin} error={errors.linkedin}>
-          <input
-            id="linkedin"
-            name="linkedin"
-            type="url"
-            autoComplete="url"
-            placeholder="https://www.linkedin.com/in/"
-            aria-invalid={!!errors.linkedin}
-            aria-describedby={describedBy("linkedin")}
-            value={values.linkedin}
-            onChange={(e) => set("linkedin", e.target.value)}
-            disabled={busy}
-            className={`${inputBase} ${border("linkedin")}`}
-          />
-        </Field>
-
-        <Field id="subject" label={CONTACT_FIELDS.subject} required error={errors.subject}>
-          <select
-            id="subject"
-            name="subject"
-            required
-            aria-required="true"
-            aria-invalid={!!errors.subject}
-            aria-describedby={describedBy("subject")}
-            value={values.subject}
-            onChange={(e) => set("subject", e.target.value as ContactPayload["subject"])}
-            disabled={busy}
-            className={`${inputBase} ${border("subject")} appearance-none bg-[url('/assets/chevron-down.svg')] bg-no-repeat bg-[right_1rem_center] pr-10`}
-          >
-            <option value="" disabled>
-              Choose a subject
-            </option>
-            {CONTACT_SUBJECTS.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
+        <div className="sm:col-span-2">
+          <Field id="subject" label={CONTACT_FIELDS.subject} required error={errors.subject}>
+            <select
+              id="subject"
+              name="subject"
+              required
+              aria-required="true"
+              aria-invalid={!!errors.subject}
+              aria-describedby={describedBy("subject")}
+              value={values.subject}
+              onChange={(e) => set("subject", e.target.value as ContactPayload["subject"])}
+              disabled={busy}
+              className={`${inputBase} ${border("subject")} appearance-none bg-[url('/assets/chevron-down.svg')] bg-no-repeat bg-[right_1rem_center] pr-10`}
+            >
+              <option value="" disabled>
+                Select an option
               </option>
-            ))}
-          </select>
-        </Field>
+              {CONTACT_SUBJECTS.map((s) => (
+                <option key={s.value} value={s.value}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
       </div>
 
-      <Field id="message" label={CONTACT_FIELDS.message} required error={errors.message}>
+      <Field id="message" label={CONTACT_FIELDS.message} error={errors.message}>
         <textarea
           id="message"
           name="message"
           rows={6}
-          required
-          aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={describedBy("message")}
           placeholder={CONTACT_PAGE.messagePlaceholder}
@@ -383,36 +364,6 @@ export default function ContactForm() {
           className={`${inputBase} ${border("message")} resize-y min-h-[140px]`}
         />
       </Field>
-
-      <div className="flex flex-col gap-2">
-        <div className="flex items-start gap-3">
-          <input
-            id="consent"
-            name="consent"
-            type="checkbox"
-            required
-            aria-required="true"
-            aria-invalid={!!errors.consent}
-            aria-describedby={describedBy("consent")}
-            checked={values.consent}
-            onChange={(e) => set("consent", e.target.checked)}
-            disabled={busy}
-            className="mt-1 size-4 shrink-0 accent-[#e22328] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328]"
-          />
-          <label htmlFor="consent" className="type-small text-[#bdc4c8]">
-            {CONTACT_FIELDS.consent}{" "}
-            <Link href="/privacy" className="text-[#f5f6f6] underline underline-offset-4 hover:text-[#e22328]">
-              Privacy Policy
-            </Link>
-            .<span className="text-[#e22328]" aria-hidden="true"> *</span>
-          </label>
-        </div>
-        {errors.consent && (
-          <p id="consent-error" className="type-caption text-[#ff6b6f]">
-            {errors.consent}
-          </p>
-        )}
-      </div>
 
       {TURNSTILE_SITE_KEY && <div ref={turnstileRef} />}
 

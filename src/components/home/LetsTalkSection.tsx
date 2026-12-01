@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import CTAButton from "@/components/ui/CTAButton";
+import { useRequestModal } from "@/components/ui/RequestModal";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 
 export default function LetsTalkSection() {
+  const modal = useRequestModal();
   return (
     <section
       className="relative w-full bg-[#080f12] text-[#f5f6f6] pt-[64px] pb-[80px] rounded-none"
@@ -60,7 +62,7 @@ export default function LetsTalkSection() {
 
             <div className="pt-6">
               <CTAButton
-                href="mailto:info@rayonix.in?subject=Operational%20requirement"
+                onClick={() => modal?.openRequest({ kind: "demo", product: "Discuss Your Requirement" })}
                 variant="secondary"
               >
                 Discuss Your Requirement
@@ -92,7 +94,7 @@ export default function LetsTalkSection() {
 
             <div className="pt-6">
               <CTAButton
-                href="mailto:info@rayonix.in?subject=Technology%20partnership"
+                onClick={() => modal?.openRequest({ kind: "demo", product: "Partner With Us" })}
                 variant="secondary"
               >
                 Partner With Us
@@ -124,7 +126,7 @@ export default function LetsTalkSection() {
 
             <div className="pt-6">
               <CTAButton
-                href="mailto:info@rayonix.in?subject=Business%20enquiry"
+                onClick={() => modal?.openRequest({ kind: "demo", product: "Get in Touch" })}
                 variant="secondary"
               >
                 Get in Touch

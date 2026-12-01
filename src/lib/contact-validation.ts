@@ -71,9 +71,6 @@ export function validateContact(p: ContactPayload): ContactErrors {
       e.linkedin = "Please enter a full URL, for example https://www.linkedin.com/in/your-name.";
     }
   }
-  if (!p.subject) e.subject = "Please choose a subject.";
-  if (!p.message) e.message = "Please tell us how we can help.";
-  else if (p.message.length < 10) e.message = "Please add a little more detail (at least 10 characters).";
-  if (!p.consent) e.consent = "Please confirm you agree to the privacy policy.";
+  if (!p.subject) e.subject = "Please select an option.";
   return e;
 }

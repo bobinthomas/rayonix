@@ -1,6 +1,8 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 import NewsCard from "@/components/home/NewsCard";
@@ -8,6 +10,51 @@ import { CAREERS_LABEL } from "@/content/site";
 import { NEWSROOM_INTRO, formatNewsDate, homepageNews, type NewsStory } from "@/content/news";
 
 export default function ExploreSection({ stories = homepageNews }: { stories?: NewsStory[] }) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [activePage, setActivePage] = useState(0);
+  const [totalPages, setTotalPages] = useState(() => Math.max(1, Math.ceil(stories.length / 2)));
+  const [isPaused, setIsPaused] = useState(false);
+
+  const updateScrollState = useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    const isDesktop = window.innerWidth >= 768;
+    const perView = isDesktop ? 2 : 1;
+    const pages = Math.max(1, Math.ceil(stories.length / perView));
+    setTotalPages(pages);
+
+    const step = el.clientWidth + 24;
+    const page = step > 0 ? Math.min(pages - 1, Math.round(el.scrollLeft / step)) : 0;
+    setActivePage(page);
+  }, [stories.length]);
+
+  useEffect(() => {
+    updateScrollState();
+    window.addEventListener("resize", updateScrollState);
+    return () => window.removeEventListener("resize", updateScrollState);
+  }, [updateScrollState]);
+
+  const goToPage = useCallback((page: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = el.clientWidth + 24;
+    el.scrollTo({ left: page * step, behavior: "smooth" });
+  }, []);
+
+  const scrollByPage = (dir: -1 | 1) => {
+    const next = (activePage + dir + totalPages) % totalPages;
+    goToPage(next);
+  };
+
+  useEffect(() => {
+    if (totalPages <= 1 || isPaused) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      goToPage((activePage + 1) % totalPages);
+    }, 5000);
+    return () => window.clearInterval(timer);
+  }, [activePage, totalPages, isPaused, goToPage]);
   return (
     <section
       className="relative w-full bg-[#f5f6f6] text-[#080f12] py-16 lg:py-[80px] rounded-none"
@@ -75,8 +122,8 @@ export default function ExploreSection({ stories = homepageNews }: { stories?: N
               Discover our mission, vision and approach to advancing defence technology.
             </p>
             <div className="pt-2">
-              <CTAButton href="/about" variant="primary" aria-label="Learn about the Rayonix story">
-                Learn about Rayonix
+              <CTAButton href="/about" variant="primary" aria-label="Discover Rayonix">
+                Discover Rayonix
               </CTAButton>
             </div>
           </div>
@@ -123,8 +170,8 @@ export default function ExploreSection({ stories = homepageNews }: { stories?: N
                 Explore the specialised engineering, innovation and manufacturing entities behind our capabilities.
               </p>
               <div className="pt-2">
-                <CTAButton href="/ecosystem" variant="primary" aria-label="Explore the Rayonix ecosystem">
-                  Explore the Ecosystem
+                <CTAButton href="/ecosystem" variant="primary" aria-label="Explore Our Network">
+                  Explore Our Network
                 </CTAButton>
               </div>
             </div>
@@ -169,8 +216,8 @@ export default function ExploreSection({ stories = homepageNews }: { stories?: N
                 Explore opportunities to work across engineering, technology and defence innovation.
               </p>
               <div className="pt-2">
-                <CTAButton href="/careers" variant="primary" aria-label={`${CAREERS_LABEL} at Rayonix`}>
-                  {CAREERS_LABEL}
+                <CTAButton href="/careers" variant="primary" aria-label="Join the Mission at Rayonix">
+                  Join the Mission
                 </CTAButton>
               </div>
             </div>
@@ -208,28 +255,84 @@ export default function ExploreSection({ stories = homepageNews }: { stories?: N
               </p>
             </div>
 
-            <div>
+            <div className="flex items-center gap-3">
+              {totalPages > 1 && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => scrollByPage(-1)}
+                    aria-label="Previous featured updates"
+                    className="size-11 inline-flex items-center justify-center border border-[#d5dadc] bg-white text-[#080f12] transition-colors hover:border-[#e22328] hover:text-[#e22328] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328]"
+                  >
+                    <ChevronLeft className="size-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollByPage(1)}
+                    aria-label="Next featured updates"
+                    className="size-11 inline-flex items-center justify-center border border-[#d5dadc] bg-white text-[#080f12] transition-colors hover:border-[#e22328] hover:text-[#e22328] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328]"
+                  >
+                    <ChevronRight className="size-5" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
               <CTAButton href="/news" variant="secondary">
                 {NEWSROOM_INTRO.cta}
               </CTAButton>
             </div>
           </div>
 
-          {/* Newest stories from CMS */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {stories.slice(0, 2).map((story, i) => (
-              <NewsCard
-                key={story.slug}
-                variant={i === 0 ? "slate" : "deep"}
-                title={story.title}
-                imageSrc={story.image?.src}
-                imageAlt={story.image?.alt ?? ""}
-                description={story.summary[0] ?? ""}
-                buttons={story.buttons}
-                source={story.source ?? story.category}
-                date={formatNewsDate(story.date) ?? ""}
-              />
-            ))}
+          {/* Featured stories carousel from CMS */}
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            onFocusCapture={() => setIsPaused(true)}
+            onBlurCapture={() => setIsPaused(false)}
+            className="flex flex-col gap-5"
+          >
+            <div
+              ref={trackRef}
+              onScroll={updateScrollState}
+              role="region"
+              aria-label="Featured news carousel"
+              className="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              {stories.map((story, i) => (
+                <div key={story.slug} className="w-full md:w-[calc(50%-12px)] shrink-0 snap-start flex">
+                  <NewsCard
+                    variant={i % 2 === 0 ? "slate" : "deep"}
+                    title={story.title}
+                    imageSrc={story.image?.src}
+                    imageAlt={story.image?.alt ?? ""}
+                    description={story.summary[0] ?? ""}
+                    buttons={story.buttons}
+                    source={story.source ?? story.category}
+                    date={formatNewsDate(story.date) ?? ""}
+                  />
+                </div>
+              ))}
+            </div>
+
+            {totalPages > 1 && (
+              <div className="flex items-center justify-center gap-2.5" role="tablist" aria-label="Carousel pages">
+                {Array.from({ length: totalPages }).map((_, idx) => {
+                  const active = idx === activePage;
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      aria-label={`Go to slide ${idx + 1}`}
+                      onClick={() => goToPage(idx)}
+                      className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328] ${
+                        active ? "w-7 bg-[#e22328]" : "w-2 bg-[#080f12]/25 hover:bg-[#080f12]/50"
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       </div>

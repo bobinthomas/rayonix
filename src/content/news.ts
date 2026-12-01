@@ -45,7 +45,7 @@ export const NEWSROOM_INTRO = {
   eyebrow: "Newsroom",
   heading: "The Latest from Rayonix.",
   body: "Stay connected with our latest announcements, strategic partnerships, media coverage and developments shaping the future of defence technology.",
-  cta: "Explore News",
+  cta: "Explore Updates",
   mediaEnquiries: "Media enquiries",
 };
 

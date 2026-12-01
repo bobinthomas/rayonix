@@ -19,7 +19,6 @@ export default function GlobalPresence() {
           <h2 id="global-presence-heading" className="type-h2 text-[#080f12]">
             {GLOBAL_PRESENCE.heading}
           </h2>
-          <p className="type-body-lg text-[#2f3639]">{GLOBAL_PRESENCE.subheading}</p>
         </div>
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
           {OFFICES.map((office) => (
@@ -33,7 +32,6 @@ export default function GlobalPresence() {
                   {office.region} | {office.role}
                 </h3>
                 <p className="type-body-lg font-medium text-[#080f12]">{office.entity}</p>
-                {office.cities && <p className="type-small text-[#2f3639]">{office.cities}</p>}
                 <address className="not-italic type-body text-[#2f3639] flex flex-col gap-1 pt-1">
                   <span>{office.address}</span>
                   {office.phone && (
