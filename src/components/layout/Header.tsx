@@ -53,6 +53,7 @@ export default function Header() {
 
   useEffect(() => {
     lastScrollYRef.current = window.scrollY;
+    setIsScrolled(window.scrollY > 12);
     const handleScroll = () => {
       const y = window.scrollY;
       setIsScrolled(y > 12);
@@ -148,7 +149,7 @@ export default function Header() {
             isMenuOpen
               ? "bg-[#10181c] border-b border-x border-[#253035]"
               : isScrolled
-              ? "bg-[#080f12]/90 backdrop-blur-[20px] backdrop-saturate-[180%] border-b border-x border-[#253035]/60"
+              ? "bg-[#080f12]/95 backdrop-blur-[20px] backdrop-saturate-[180%] border-b border-x border-[#253035]"
               : "bg-transparent border-b border-x border-transparent"
           }`}
         >
