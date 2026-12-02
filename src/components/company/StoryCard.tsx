@@ -21,17 +21,15 @@ export default function StoryCard({
 
   return (
     <article className="h-full flex flex-col bg-white border border-[#d5dadc] rounded-[4px] overflow-hidden shadow-[0px_1px_2px_0px_rgba(0,0,0,0.05)]">
-      {story.image && (
-        <div className="relative h-[200px] bg-[#10181c] shrink-0">
-          <Image
-            src={story.image.src}
-            alt={story.image.alt}
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 405px"
-            className="object-cover"
-          />
-        </div>
-      )}
+      <div className="relative h-[200px] bg-[#10181c] shrink-0">
+        <Image
+          src={story.image?.src || "/assets/newsroom-bg.png"}
+          alt={story.image?.alt || story.title}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 405px"
+          className="object-cover"
+        />
+      </div>
       <div className="flex-1 flex flex-col justify-between gap-5 p-6">
         <div className="flex flex-col gap-2">
           <p className="type-caption text-[#e22328] font-medium">

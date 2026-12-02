@@ -3,7 +3,6 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { GridPlaceholder } from "@/components/company/ui";
 
 export interface NewsCardButton {
   label: string;
@@ -56,17 +55,13 @@ export default function NewsCard({
       <div className="relative w-full h-[322px] rounded-[4px] overflow-hidden shrink-0 my-auto">
         {/* Story Image: In resting state fills full 322px; on hover slides UP by 160px (extra 40px clearance) */}
         <div className="absolute inset-x-0 top-0 h-[322px] w-full rounded-[4px] overflow-hidden transition-transform duration-[260ms] ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:-translate-y-[160px] group-focus-within:-translate-y-[160px] motion-reduce:transform-none">
-          {imageSrc ? (
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover"
-            />
-          ) : (
-            <GridPlaceholder />
-          )}
+          <Image
+            src={imageSrc || "/assets/newsroom-bg.png"}
+            alt={imageAlt || title}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover"
+          />
         </div>
 
         {/* Revealed Content: Starts translated down, on hover slides up into view */}
