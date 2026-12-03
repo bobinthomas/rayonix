@@ -144,7 +144,7 @@ export default function HeroSection() {
             In<span className="text-[#7f8a91]">(Visible)</span> Warfare
           </span>
           <span className="text-[22px] sm:text-[32px] lg:text-[43px] font-normal leading-snug tracking-[-0.01em] text-white">
-            Intelligence Beyond Boundaries.
+            Intelligence Beyond Boundaries<span className="text-[#e22328]">.</span>
           </span>
         </h1>
         <CTAButton

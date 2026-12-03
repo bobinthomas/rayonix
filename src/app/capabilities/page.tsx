@@ -29,23 +29,24 @@ export default function CapabilitiesPage() {
         ]}
       />
       <div className="relative w-full min-h-screen bg-[#080f12] text-[#f5f6f6]">
-        <CapabilitiesAnchorNav items={anchorItems} />
-
-        {/* Hero: subtext 200px below heading, no divider line */}
+        {/* Hero */}
         <section
           aria-label="Capabilities"
-          className="relative w-full bg-[#080f12] text-[#f5f6f6] pt-28 sm:pt-32 pb-16 lg:pb-24"
+          className="relative w-full bg-[#080f12] text-[#f5f6f6] pt-28 sm:pt-32 pb-10 lg:pb-12"
         >
           <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col">
             <div className="flex flex-col gap-6">
               <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Capabilities" }]} />
               <TransformingHeading as="h1" text={CAPABILITIES_INTRO.heading} className="type-hero text-[#f5f6f6]" />
             </div>
-            <p className="mt-[200px] max-w-[780px] type-body-lg text-[#bdc4c8]">
+            <p className="mt-10 lg:mt-14 max-w-[780px] type-body-lg text-[#bdc4c8]">
               {CAPABILITIES_INTRO.body}
             </p>
           </div>
         </section>
+
+        {/* Sticky floating dropdown anchor nav */}
+        <CapabilitiesAnchorNav items={anchorItems} />
 
         {/* 7 Capability Blocks — split image left + description & spec grid right */}
         {CAPABILITY_AREAS.map((area, i) => {

@@ -100,7 +100,8 @@ export default function ContactPage() {
         <section aria-labelledby="closing-heading" className="w-full bg-[#080f12] border-t border-[#253035] py-16 lg:py-24">
           <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-4">
             <h2 id="closing-heading" className="type-hero text-[#f5f6f6]">
-              {CONTACT_PAGE.closing.heading}
+              {CONTACT_PAGE.closing.heading.replace(/\.+$/, "")}
+              <span className="text-[#e22328]">.</span>
             </h2>
             <p className="type-statement text-[#bdc4c8]">{CONTACT_PAGE.closing.line}</p>
           </div>

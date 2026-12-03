@@ -32,12 +32,14 @@ export default function TransformingHeading({
   scrambleTicks = 7,
 }: TransformingHeadingProps) {
   const containerRef = useRef<HTMLElement>(null);
+  const showAccentDot = accentDot || Component === "h1";
   const fullText = useMemo(() => {
-    if (segments && segments.length > 0) {
-      return segments.map((s) => s.text).join("");
-    }
-    return text;
-  }, [text, segments]);
+    const raw =
+      segments && segments.length > 0
+        ? segments.map((s) => s.text).join("")
+        : text;
+    return showAccentDot ? raw.replace(/\.+$/, "") : raw;
+  }, [text, segments, showAccentDot]);
 
   const [displayText, setDisplayText] = useState<string>(fullText);
   const [charStates, setCharStates] = useState<boolean[]>(() =>
@@ -191,7 +193,7 @@ export default function TransformingHeading({
             </span>
           );
         })}
-        {accentDot && (
+        {showAccentDot && (
           <span
             aria-hidden="true"
             style={{ color: accentColor }}
@@ -205,7 +207,7 @@ export default function TransformingHeading({
       {/* Screen-reader text: the only accessible name (letters above are aria-hidden). */}
       <span className="sr-only">
         {fullText}
-        {accentDot ? "." : ""}
+        {showAccentDot ? "." : ""}
       </span>
     </Component>
   );
