@@ -18,7 +18,7 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       headline: ["Integrated Perimeter Defence."],
       intro:
         "An end-to-end perimeter security solution combining intelligent surveillance, intrusion detection and integrated command and control.",
-      cta: { label: "Contact Us", href: "mailto:info@rayonix.in?subject=ICCS%20enquiry" },
+      cta: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=ICCS%20demo%20request" },
       image: {
         src: "/assets/solutions/iccs/perimeter-fence.webp",
         alt: "Perimeter fence line through winter woodland monitored by ICCS sensors",
@@ -53,29 +53,33 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
     capabilitiesEyebrow: "Core Capabilities",
     capabilities: {
       heading: "One Platform. Complete Operational Awareness.",
+      image: {
+        src: "/assets/solutions/iccs/drone-dock.webp",
+        alt: "ICCS drone lifting off from its perimeter docking station",
+      },
       items: [
         {
-          title: "Military Check Posts",
-          body: "Automate identity detection and tracking at security checkpoints.",
+          title: "Continuous Surveillance",
+          body: "Continuous perimeter monitoring and automated intrusion detection.",
         },
         {
-          title: "Border Security",
-          body: "Monitor individual movements and identify patterns across multiple locations.",
+          title: "Unified Situational Awareness",
+          body: "Multi-sensor intelligence, visual verification and centralised command and control.",
         },
         {
-          title: "Internal Security",
-          body: "Support intelligence gathering through identity analysis and relational mapping.",
+          title: "Incident Management",
+          body: "Real-time event assessment and coordinated incident response.",
         },
         {
-          title: "Strategic Surveillance",
-          body: "Enable proactive threat identification through consolidated intelligence.",
+          title: "Drone as First Responder (DFR)",
+          body: "Autonomous drone deployment for aerial surveillance, incident verification and response support.",
         },
       ],
     },
     cta: {
       heading: "An Integrated Approach to Perimeter Security.",
       text: "Connect with our team to discuss your operational requirements.",
-      primary: { label: "Connect With Us", href: "mailto:info@rayonix.in?subject=ICCS%20enquiry" },
+      primary: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=ICCS%20demo%20request" },
     },
   },
 };
