@@ -34,10 +34,10 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function CapabilityCard({ item, index, dark = false }: { item: SolutionItem; index: number; dark?: boolean }) {
+function CapabilityCard({ item, index }: { item: SolutionItem; index: number }) {
   return (
     <div
-      className={`${dark ? "bg-white/[0.12]" : "bg-white"} border border-[#dde2e8] rounded-[4px] p-6 sm:p-8 flex flex-col gap-8 lg:gap-14 lg:flex-1 lg:min-w-0`}
+      className={`bg-white border border-[#dde2e8] rounded-[4px] p-6 sm:p-8 flex flex-col gap-8 lg:gap-14 lg:flex-1 lg:min-w-0`}
       data-name="Solution / Capability card"
     >
       <div className="flex items-center gap-4">
@@ -45,10 +45,10 @@ function CapabilityCard({ item, index, dark = false }: { item: SolutionItem; ind
         <span className="flex-1 h-px bg-[#dde2e8]" aria-hidden="true" />
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className={`type-h3 ${dark ? "text-[#f5f6f6]" : "text-[#080f12]"}`}>
+        <h3 className="type-h3 text-[#080f12]">
           {item.title}
         </h3>
-        <p className={`type-body ${dark ? "text-[#f5f6f6]" : "text-[#475569]"}`}>{item.body}</p>
+        <p className="type-body text-[#475569]">{item.body}</p>
       </div>
     </div>
   );
@@ -81,6 +81,38 @@ function ApplicationItem({ item, index }: { item: SolutionItem; index: number })
   );
 }
 
+/** Numbered list beside a framed visual (Applications; v2 Core Capabilities, Figma 916:3998). */
+function ListWithVisual({
+  items,
+  image,
+  nodeId,
+}: {
+  items: SolutionItem[];
+  image: { src: string; alt: string };
+  nodeId?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-20" data-node-id={nodeId}>
+      <ol className="flex-1 min-w-0 border-b border-[#253035]">
+        {items.map((item, idx) => (
+          <ApplicationItem key={item.title} item={item} index={idx + 1} />
+        ))}
+      </ol>
+      <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:w-[560px] lg:shrink-0 rounded-[8px] overflow-hidden border border-[#253035] bg-[#10181c]">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute bottom-4 left-4 size-4 border-b-2 border-l-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
+        <div className="absolute bottom-4 right-4 size-4 border-b-2 border-r-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
+      </div>
+    </div>
+  );
+}
+
 /** Figma 914:3962: white hairline stat rows (figure + label | description). */
 function StatRows({ stats }: { stats: NonNullable<SolutionPageContent["stats"]> }) {
   return (
@@ -108,6 +140,9 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
   const rows = capabilityRows(capabilities.items.length);
   const applicationsImage = applications.image ?? DEFAULT_APPLICATIONS_IMAGE;
   const v2 = content.layout === "v2";
+  // v2 hero sits on a light panel (Figma 838:708); the classic hero is dark.
+  const crumb = v2 ? "text-[#080f12] hover:text-[#e22328]" : "text-[#bdc4c8] hover:text-white";
+  const crumbSep = v2 ? "text-[#080f12]" : "text-[#7f8a91]";
 
   return (
     <>
@@ -118,24 +153,26 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
       <div className="relative w-full min-h-screen bg-[#080f12]">
         {/* 01 · Hero */}
         <section
-          className="relative w-full bg-[#080f12] text-[#f5f6f6] pt-28 sm:pt-32 pb-16 lg:pb-24"
+          className={`relative w-full pt-28 sm:pt-32 pb-16 lg:pb-24 ${v2 ? "bg-[#f5f6f6] text-[#080f12]" : "bg-[#080f12] text-[#f5f6f6]"}`}
           aria-label={`${content.name} overview`}
           data-node-id="838:708"
         >
+          {/* v2: dark band behind the (transparent-at-top) site header, as in Figma 838:709. */}
+          {v2 && <div className="absolute inset-x-0 top-0 h-[80px] min-[700px]:h-[96px] bg-[#10181c]" aria-hidden="true" />}
           <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-10 lg:gap-16">
             <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 type-small font-medium" data-node-id="838:712">
-              <Link href="/" className="text-[#bdc4c8] hover:text-white transition-colors">
+              <Link href="/" className={`${crumb} transition-colors`}>
                 Home
               </Link>
-              <span className="text-[#7f8a91]" aria-hidden="true">/</span>
-              <Link href="/solutions" className="text-[#bdc4c8] hover:text-white transition-colors">
+              <span className={crumbSep} aria-hidden="true">/</span>
+              <Link href="/solutions" className={`${crumb} transition-colors`}>
                 Solutions
               </Link>
-              <span className="text-[#7f8a91]" aria-hidden="true">/</span>
-              <Link href={`/solutions#${solutionGroupId(content.category)}`} className="text-[#bdc4c8] hover:text-white transition-colors">
+              <span className={crumbSep} aria-hidden="true">/</span>
+              <Link href={`/solutions#${solutionGroupId(content.category)}`} className={`${crumb} transition-colors`}>
                 {content.category}
               </Link>
-              <span className="text-[#7f8a91]" aria-hidden="true">/</span>
+              <span className={crumbSep} aria-hidden="true">/</span>
               <span className="text-[#e22328]" aria-current="page">
                 {content.name}
               </span>
@@ -146,10 +183,10 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               <TransformingHeading
                 as="h1"
                 text={hero.headline.join("\n")}
-                className="max-w-[1100px] type-hero text-[#f5f6f6]"
+                className={`max-w-[1100px] type-hero ${v2 ? "text-[#080f12]" : "text-[#f5f6f6]"}`}
               />
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-12">
-                <p className="max-w-[820px] type-body-lg text-[#bdc4c8]">
+                <p className={`max-w-[820px] type-body-lg ${v2 ? "text-[#080f12]" : "text-[#bdc4c8]"}`}>
                   {hero.intro}
                 </p>
                 <div className="shrink-0 lg:pt-4 flex flex-wrap gap-4">
@@ -165,19 +202,8 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               </div>
             </div>
 
-            {/* Hero visual */}
-            {v2 && hero.image ? (
-              <div className="relative w-full aspect-[1440/848] lg:mt-7" data-node-id="914:3960">
-                <Image
-                  src={hero.image.src}
-                  alt={hero.image.alt}
-                  fill
-                  priority
-                  sizes="(max-width: 1280px) 100vw, 1280px"
-                  className="object-cover object-center"
-                />
-              </div>
-            ) : (
+            {/* Hero visual (classic layout; v2 shows it full-bleed below the hero) */}
+            {!v2 && (
             <div
               className="relative w-full h-[260px] sm:h-[420px] lg:h-[635px] rounded-[8px] overflow-hidden border border-[#253035] bg-[#10181c]"
               data-node-id="838:718"
@@ -212,24 +238,46 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
             </div>
             )}
 
-            {/* v2 · Overview statement (Figma 914:3612) */}
-            {content.overview && (
-              <div id={`${content.slug}-overview`} className="scroll-mt-32 flex flex-col items-center gap-6 pt-1 text-center lg:mt-7" data-node-id="914:3612">
-                <TransformingHeading
-                  as="h2"
-                  accentDot
-                  text={content.overview.heading}
-                  className="type-hero text-[#f5f6f6]"
-                />
-                <div className="max-w-[1100px] flex flex-col gap-7">
-                  {content.overview.paragraphs.map((p) => (
-                    <p key={p} className="type-body-lg text-[#bdc4c8]">{p}</p>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
         </section>
+
+        {/* v2 · Full-bleed visual (Figma 916:4068) */}
+        {v2 && hero.image && (
+          <section className="relative w-full aspect-[1280/727] overflow-hidden bg-[#080f12]" aria-label={`${content.name} in the field`} data-node-id="916:4068">
+            <Image
+              src={hero.image.src}
+              alt={hero.image.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-[#10181c]/[0.17]" aria-hidden="true" />
+          </section>
+        )}
+
+        {/* v2 · Overview statement over a dimmed photo (Figma 916:4006) */}
+        {content.overview && (
+          <section
+            id={`${content.slug}-overview`}
+            className="relative w-full overflow-hidden bg-[#080f12] scroll-mt-24 flex items-center justify-center py-20 lg:py-24 lg:min-h-[478px]"
+            aria-label={content.overview.heading}
+            data-node-id="916:4006"
+          >
+            {content.overview.image && (
+              <Image src={content.overview.image} alt="" fill sizes="100vw" className="object-cover opacity-30" aria-hidden="true" />
+            )}
+            <div className="absolute inset-0 bg-black/[0.56]" aria-hidden="true" />
+            <div className="relative max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col items-center gap-6 text-center">
+              <TransformingHeading as="h2" accentDot text={content.overview.heading} className="type-hero text-[#f5f6f6]" />
+              <div className="max-w-[1100px] flex flex-col gap-7">
+                {content.overview.paragraphs.map((p) => (
+                  <p key={p} className="type-body-lg text-[#bdc4c8]">{p}</p>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         {content.stats && content.stats.length > 0 && (
           <Reveal>
@@ -251,18 +299,22 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                 {capabilities.heading}
               </h2>
             </div>
+            {v2 ? (
+              <ListWithVisual items={capabilities.items} image={capabilities.image ?? DEFAULT_APPLICATIONS_IMAGE} nodeId="916:3998" />
+            ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:flex lg:flex-col" data-node-id="840:775">
               {rows.map((count, rowIdx) => {
                 const start = rows.slice(0, rowIdx).reduce((a, b) => a + b, 0);
                 return (
                   <div key={rowIdx} className="contents lg:flex lg:gap-6 lg:items-stretch">
                     {capabilities.items.slice(start, start + count).map((item, i) => (
-                      <CapabilityCard key={item.title} item={item} index={start + i + 1} dark={v2} />
+                      <CapabilityCard key={item.title} item={item} index={start + i + 1} />
                     ))}
                   </div>
                 );
               })}
             </div>
+            )}
           </div>
         </section>
         </Reveal>
@@ -283,27 +335,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               </h2>
             </div>
             {/* List + visual: the visual stretches to the list height on desktop. */}
-            <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-20" data-node-id="838:860">
-              <ol className="flex-1 min-w-0 border-b border-[#253035]" data-node-id="862:815">
-                {applications.items.map((item, idx) => (
-                  <ApplicationItem key={item.title} item={item} index={idx + 1} />
-                ))}
-              </ol>
-              <div
-                className="relative w-full aspect-[16/10] lg:aspect-auto lg:w-[560px] lg:shrink-0 rounded-[8px] overflow-hidden border border-[#253035] bg-[#10181c]"
-                data-node-id="862:844"
-              >
-                <Image
-                  src={applicationsImage.src}
-                  alt={applicationsImage.alt}
-                  fill
-                  sizes="(min-width: 1024px) 560px, 100vw"
-                  className="object-cover object-center"
-                />
-                <div className="absolute bottom-4 left-4 size-4 border-b-2 border-l-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
-                <div className="absolute bottom-4 right-4 size-4 border-b-2 border-r-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
-              </div>
-            </div>
+            <ListWithVisual items={applications.items} image={applicationsImage} nodeId="838:860" />
           </div>
         </section>
         </Reveal>

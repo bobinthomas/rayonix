@@ -42,18 +42,23 @@ export interface SolutionPageContent {
   };
 
   /**
-   * "v2" = Figma 838:703 revision (ICCS): frameless full-width visual, centred overview
-   * statement, white stat rows, dark capability cards, no Applications section.
+   * "v2" = Figma 838:703 revision (ICCS): light hero, full-bleed visual, overview statement
+   * over a dimmed photo, white stat rows, capabilities as list + visual, no Applications.
    */
   layout?: "v2";
-  /** v2: centred statement under the hero visual. Paragraphs render separately. */
-  overview?: { heading: string; paragraphs: string[] };
+  /** v2: centred statement under the full-bleed visual. Paragraphs render separately. */
+  overview?: { heading: string; paragraphs: string[]; /** Decorative backdrop (shown at 30%). */ image?: string };
   /** v2: white hairline stat rows (figure, label, description). */
   stats?: { value: string; label: string; body: string }[];
   /** v2: eyebrow over the capabilities heading (default "Key Capabilities"). */
   capabilitiesEyebrow?: string;
 
-  capabilities: { heading: string; items: SolutionItem[] };
+  capabilities: {
+    heading: string;
+    items: SolutionItem[];
+    /** v2: visual beside the list. Falls back to the template image. */
+    image?: { src: string; alt: string };
+  };
   applications: {
     heading: string;
     items: SolutionItem[];

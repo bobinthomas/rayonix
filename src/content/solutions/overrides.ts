@@ -21,12 +21,13 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       cta: { label: "Explore ICCS", href: "#iccs-overview" },
       secondaryCta: { label: "Contact Us", href: "mailto:info@rayonix.in?subject=ICCS%20enquiry" },
       image: {
-        src: "/assets/solutions/iccs/command-centre.png",
-        alt: "ICCS command centre with a video wall of live surveillance feeds and a tactical map",
+        src: "/assets/solutions/iccs/perimeter-fence.webp",
+        alt: "Perimeter fence line through winter woodland monitored by ICCS sensors",
       },
       badge: "Solution: ICCS // Integrated Command & Control System",
     },
     overview: {
+      image: "/assets/solutions/iccs/overview-bg.webp",
       heading: "The Perimeter as a Connected System.",
       paragraphs: [
         "Perimeter security extends beyond physical barriers and standalone surveillance.",
@@ -55,20 +56,20 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       heading: "One Platform. Complete Operational Awareness.",
       items: [
         {
-          title: "Persistent Surveillance",
-          body: "Continuous perimeter monitoring and automated intrusion detection.",
+          title: "Military Check Posts",
+          body: "Automate identity detection and tracking at security checkpoints.",
         },
         {
-          title: "Unified Situational Awareness",
-          body: "Multi-sensor intelligence, visual verification and centralised command and control.",
+          title: "Border Security",
+          body: "Monitor individual movements and identify patterns across multiple locations.",
         },
         {
-          title: "Incident Management",
-          body: "Real-time event assessment and coordinated incident response.",
+          title: "Internal Security",
+          body: "Support intelligence gathering through identity analysis and relational mapping.",
         },
         {
-          title: "Drone as First Responder (DFR)",
-          body: "Autonomous drone deployment for aerial surveillance, incident verification and response support.",
+          title: "Strategic Surveillance",
+          body: "Enable proactive threat identification through consolidated intelligence.",
         },
       ],
     },
