@@ -18,8 +18,7 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       headline: ["Integrated Perimeter Defence."],
       intro:
         "An end-to-end perimeter security solution combining intelligent surveillance, intrusion detection and integrated command and control.",
-      cta: { label: "Explore ICCS", href: "#iccs-overview" },
-      secondaryCta: { label: "Contact Us", href: "mailto:info@rayonix.in?subject=ICCS%20enquiry" },
+      cta: { label: "Contact Us", href: "mailto:info@rayonix.in?subject=ICCS%20enquiry" },
       image: {
         src: "/assets/solutions/iccs/perimeter-fence.webp",
         alt: "Perimeter fence line through winter woodland monitored by ICCS sensors",

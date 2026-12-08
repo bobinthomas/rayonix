@@ -141,8 +141,9 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
   const applicationsImage = applications.image ?? DEFAULT_APPLICATIONS_IMAGE;
   const v2 = content.layout === "v2";
   // v2 hero sits on a light panel (Figma 838:708); the classic hero is dark.
-  const crumb = v2 ? "text-[#080f12] hover:text-[#e22328]" : "text-[#bdc4c8] hover:text-white";
-  const crumbSep = v2 ? "text-[#080f12]" : "text-[#7f8a91]";
+  // v2 breadcrumb: toned-down slate (passes AA on the light hero) so it sits back from the headline.
+  const crumb = v2 ? "text-[#64748b] hover:text-[#080f12]" : "text-[#bdc4c8] hover:text-white";
+  const crumbSep = v2 ? "text-[#64748b]" : "text-[#7f8a91]";
 
   return (
     <>
@@ -153,7 +154,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
       <div className="relative w-full min-h-screen bg-[#080f12]">
         {/* 01 · Hero */}
         <section
-          className={`relative w-full pt-28 sm:pt-32 pb-16 lg:pb-24 ${v2 ? "bg-[#f5f6f6] text-[#080f12]" : "bg-[#080f12] text-[#f5f6f6]"}`}
+          className={`relative w-full pt-28 sm:pt-32 ${v2 ? "pb-16 lg:pb-[89px]" : "pb-16 lg:pb-24"} ${v2 ? "bg-[#f5f6f6] text-[#080f12]" : "bg-[#080f12] text-[#f5f6f6]"}`}
           aria-label={`${content.name} overview`}
           data-node-id="838:708"
         >
@@ -183,14 +184,14 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               <TransformingHeading
                 as="h1"
                 text={hero.headline.join("\n")}
-                className={`max-w-[1100px] type-hero ${v2 ? "text-[#080f12]" : "text-[#f5f6f6]"}`}
+                className={`type-hero ${v2 ? "max-w-[600px] text-[#080f12]" : "max-w-[1100px] text-[#f5f6f6]"}`}
               />
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-12">
-                <p className={`max-w-[820px] type-body-lg ${v2 ? "text-[#080f12]" : "text-[#bdc4c8]"}`}>
+                <p className={`type-body-lg ${v2 ? "max-w-[363px] text-[#080f12]" : "max-w-[820px] text-[#bdc4c8]"}`}>
                   {hero.intro}
                 </p>
                 <div className="shrink-0 lg:pt-4 flex flex-wrap gap-4">
-                  <CTAButton href={hero.cta.href} variant={v2 ? "primary" : "secondary"}>
+                  <CTAButton href={hero.cta.href} variant="secondary">
                     {hero.cta.label}
                   </CTAButton>
                   {hero.secondaryCta && (
@@ -243,7 +244,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
 
         {/* v2 · Full-bleed visual (Figma 916:4068) */}
         {v2 && hero.image && (
-          <section className="relative w-full aspect-[1280/727] overflow-hidden bg-[#080f12]" aria-label={`${content.name} in the field`} data-node-id="916:4068">
+          <section className="relative w-full mt-4 aspect-[1280/727] overflow-hidden bg-[#080f12]" aria-label={`${content.name} in the field`} data-node-id="916:4068">
             <Image
               src={hero.image.src}
               alt={hero.image.alt}
@@ -260,7 +261,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         {content.overview && (
           <section
             id={`${content.slug}-overview`}
-            className="relative w-full overflow-hidden bg-[#080f12] scroll-mt-24 flex items-center justify-center py-20 lg:py-24 lg:min-h-[478px]"
+            className={`relative w-full overflow-hidden bg-[#080f12] scroll-mt-24 flex ${v2 ? "mt-4" : ""} items-center justify-center py-20 lg:py-24 lg:min-h-[478px]`}
             aria-label={content.overview.heading}
             data-node-id="916:4006"
           >
@@ -280,7 +281,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         )}
 
         {content.stats && content.stats.length > 0 && (
-          <Reveal>
+          <Reveal className={v2 ? "mt-4" : ""}>
             <StatRows stats={content.stats} />
           </Reveal>
         )}
