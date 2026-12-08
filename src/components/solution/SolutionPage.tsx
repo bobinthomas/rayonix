@@ -11,6 +11,8 @@ import Reveal from "@/components/ui/Reveal";
 /**
  * Solutions page template (Figma 838:703 "Rayonix / Solutions / Template · ICCS").
  * Hero → Key Capabilities (light) → Applications (dark) → [Value Proposition] → CTA panel.
+ * layout "v2" (ICCS revision): Hero (2 CTAs, frameless visual) → Overview statement →
+ * Stat rows (white) → Capabilities (dark cards) → CTA panel.
  */
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -32,10 +34,10 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
   );
 }
 
-function CapabilityCard({ item, index }: { item: SolutionItem; index: number }) {
+function CapabilityCard({ item, index, dark = false }: { item: SolutionItem; index: number; dark?: boolean }) {
   return (
     <div
-      className="bg-white border border-[#dde2e8] rounded-[4px] p-6 sm:p-8 flex flex-col gap-8 lg:gap-14 lg:flex-1 lg:min-w-0"
+      className={`${dark ? "bg-white/[0.12]" : "bg-white"} border border-[#dde2e8] rounded-[4px] p-6 sm:p-8 flex flex-col gap-8 lg:gap-14 lg:flex-1 lg:min-w-0`}
       data-name="Solution / Capability card"
     >
       <div className="flex items-center gap-4">
@@ -43,10 +45,10 @@ function CapabilityCard({ item, index }: { item: SolutionItem; index: number }) 
         <span className="flex-1 h-px bg-[#dde2e8]" aria-hidden="true" />
       </div>
       <div className="flex flex-col gap-3">
-        <h3 className="type-h3 text-[#080f12]">
+        <h3 className={`type-h3 ${dark ? "text-[#f5f6f6]" : "text-[#080f12]"}`}>
           {item.title}
         </h3>
-        <p className="type-body text-[#475569]">{item.body}</p>
+        <p className={`type-body ${dark ? "text-[#f5f6f6]" : "text-[#475569]"}`}>{item.body}</p>
       </div>
     </div>
   );
@@ -79,10 +81,33 @@ function ApplicationItem({ item, index }: { item: SolutionItem; index: number })
   );
 }
 
+/** Figma 914:3962: white hairline stat rows (figure + label | description). */
+function StatRows({ stats }: { stats: NonNullable<SolutionPageContent["stats"]> }) {
+  return (
+    <section className="relative w-full bg-white text-[#0d1417] py-12 lg:py-[60px]" aria-label="Proven in the field" data-node-id="914:3962">
+      <dl className="max-w-[1280px] mx-auto w-full px-6 sm:px-8">
+        {stats.map((s) => (
+          <div
+            key={s.value}
+            className="border-t last:border-b border-[#c5c7c7] py-6 lg:py-10 flex flex-col gap-4 lg:flex-row lg:justify-between lg:gap-12"
+          >
+            <dt className="flex flex-col gap-1 lg:w-1/2">
+              <span className="type-h2 font-bold text-[#0d1417]">{s.value}</span>
+              <span className="type-body-lg font-medium text-[#64748b]">{s.label}</span>
+            </dt>
+            <dd className="type-h3 font-normal text-[#0d1417] lg:w-1/2 lg:max-w-[600px]">{s.body}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 export default function SolutionPage({ content }: { content: SolutionPageContent }) {
   const { hero, capabilities, applications, valueProposition, cta } = content;
   const rows = capabilityRows(capabilities.items.length);
   const applicationsImage = applications.image ?? DEFAULT_APPLICATIONS_IMAGE;
+  const v2 = content.layout === "v2";
 
   return (
     <>
@@ -127,15 +152,32 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                 <p className="max-w-[820px] type-body-lg text-[#bdc4c8]">
                   {hero.intro}
                 </p>
-                <div className="shrink-0 lg:pt-4">
-                  <CTAButton href={hero.cta.href} variant="secondary">
+                <div className="shrink-0 lg:pt-4 flex flex-wrap gap-4">
+                  <CTAButton href={hero.cta.href} variant={v2 ? "primary" : "secondary"}>
                     {hero.cta.label}
                   </CTAButton>
+                  {hero.secondaryCta && (
+                    <CTAButton href={hero.secondaryCta.href} variant="secondary">
+                      {hero.secondaryCta.label}
+                    </CTAButton>
+                  )}
                 </div>
               </div>
             </div>
 
             {/* Hero visual */}
+            {v2 && hero.image ? (
+              <div className="relative w-full aspect-[1440/848] lg:mt-7" data-node-id="914:3960">
+                <Image
+                  src={hero.image.src}
+                  alt={hero.image.alt}
+                  fill
+                  priority
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  className="object-cover object-center"
+                />
+              </div>
+            ) : (
             <div
               className="relative w-full h-[260px] sm:h-[420px] lg:h-[635px] rounded-[8px] overflow-hidden border border-[#253035] bg-[#10181c]"
               data-node-id="838:718"
@@ -168,20 +210,44 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               <div className="absolute bottom-4 left-4 size-4 border-b-2 border-l-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
               <div className="absolute bottom-4 right-4 size-4 border-b-2 border-r-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
             </div>
+            )}
+
+            {/* v2 · Overview statement (Figma 914:3612) */}
+            {content.overview && (
+              <div id={`${content.slug}-overview`} className="scroll-mt-32 flex flex-col items-center gap-6 pt-1 text-center lg:mt-7" data-node-id="914:3612">
+                <TransformingHeading
+                  as="h2"
+                  accentDot
+                  text={content.overview.heading}
+                  className="type-hero text-[#f5f6f6]"
+                />
+                <div className="max-w-[1100px] flex flex-col gap-7">
+                  {content.overview.paragraphs.map((p) => (
+                    <p key={p} className="type-body-lg text-[#bdc4c8]">{p}</p>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
+
+        {content.stats && content.stats.length > 0 && (
+          <Reveal>
+            <StatRows stats={content.stats} />
+          </Reveal>
+        )}
 
         {/* 02 · Key Capabilities */}
         <Reveal>
         <section
-          className="relative w-full bg-[#f4f5f7] text-[#080f12] py-16 lg:py-24"
+          className={`relative w-full py-16 lg:py-24 ${v2 ? "bg-[#080f12] text-[#f5f6f6]" : "bg-[#f4f5f7] text-[#080f12]"}`}
           aria-label="Key capabilities"
           data-node-id="838:817"
         >
           <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-10 lg:gap-14">
             <div className="flex flex-col gap-3 pt-2">
-              <Eyebrow>Key Capabilities</Eyebrow>
-              <h2 className="type-h2 text-[#080f12]">
+              <Eyebrow>{content.capabilitiesEyebrow ?? "Key Capabilities"}</Eyebrow>
+              <h2 className={`type-h2 ${v2 ? "text-[#f5f6f6]" : "text-[#080f12]"}`}>
                 {capabilities.heading}
               </h2>
             </div>
@@ -191,7 +257,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                 return (
                   <div key={rowIdx} className="contents lg:flex lg:gap-6 lg:items-stretch">
                     {capabilities.items.slice(start, start + count).map((item, i) => (
-                      <CapabilityCard key={item.title} item={item} index={start + i + 1} />
+                      <CapabilityCard key={item.title} item={item} index={start + i + 1} dark={v2} />
                     ))}
                   </div>
                 );
@@ -201,7 +267,8 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         </section>
         </Reveal>
 
-        {/* 03 · Applications */}
+        {/* 03 · Applications (dropped from the v2 layout) */}
+        {!v2 && (
         <Reveal>
         <section
           className="relative w-full bg-[#080f12] border-t border-[#253035] text-[#f5f6f6] py-16 lg:py-24"
@@ -240,6 +307,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
           </div>
         </section>
         </Reveal>
+        )}
 
         {/* Optional · Value Proposition (not in the Figma template; styled to match) */}
         {valueProposition && (

@@ -33,11 +33,25 @@ export interface SolutionPageContent {
     headline: string[];
     intro: string;
     cta: SolutionLink;
+    /** Outlined button beside the main CTA (v2 layout). */
+    secondaryCta?: SolutionLink;
     /** Hero visual. Without one, the tactical grid placeholder is shown. */
     image?: { src: string; alt: string };
     /** HUD badge text on the visual. */
     badge: string;
   };
+
+  /**
+   * "v2" = Figma 838:703 revision (ICCS): frameless full-width visual, centred overview
+   * statement, white stat rows, dark capability cards, no Applications section.
+   */
+  layout?: "v2";
+  /** v2: centred statement under the hero visual. Paragraphs render separately. */
+  overview?: { heading: string; paragraphs: string[] };
+  /** v2: white hairline stat rows (figure, label, description). */
+  stats?: { value: string; label: string; body: string }[];
+  /** v2: eyebrow over the capabilities heading (default "Key Capabilities"). */
+  capabilitiesEyebrow?: string;
 
   capabilities: { heading: string; items: SolutionItem[] };
   applications: {

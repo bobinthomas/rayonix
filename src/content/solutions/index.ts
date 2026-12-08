@@ -1,6 +1,7 @@
 import type { SolutionPageContent } from "./types";
 import { generatedSolutions } from "./generated";
 import { solutionHeroImages } from "./hero-images";
+import { solutionOverrides } from "./overrides";
 import { contactHref } from "../site";
 
 /**
@@ -12,12 +13,17 @@ import { contactHref } from "../site";
 const toContact = (slug: string, href: string) =>
   href.startsWith("mailto:") ? contactHref("sales", slug) : href;
 
-export const solutions: SolutionPageContent[] = generatedSolutions.map((s) => ({
+export const solutions: SolutionPageContent[] = generatedSolutions
+  .map((s): SolutionPageContent => ({ ...s, ...solutionOverrides[s.slug] }))
+  .map((s) => ({
   ...s,
   hero: {
     ...s.hero,
     image: s.hero.image ?? solutionHeroImages[s.slug],
     cta: { ...s.hero.cta, href: toContact(s.slug, s.hero.cta.href) },
+    ...(s.hero.secondaryCta
+      ? { secondaryCta: { ...s.hero.secondaryCta, href: toContact(s.slug, s.hero.secondaryCta.href) } }
+      : {}),
   },
   cta: {
     ...s.cta,
