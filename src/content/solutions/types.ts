@@ -31,6 +31,8 @@ export interface SolutionPageContent {
     eyebrow: string;
     /** Headline split into lines; each sentence is its own line on desktop. */
     headline: string[];
+    /** Keep each headline line on one line (no extra wrapping) from the sm breakpoint up. */
+    headlineNoWrap?: boolean;
     intro: string;
     cta: SolutionLink;
     /** Outlined button beside the main CTA (v2 layout). */

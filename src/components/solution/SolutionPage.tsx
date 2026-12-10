@@ -139,7 +139,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
   const { hero, capabilities, applications, valueProposition, cta } = content;
   const rows = capabilityRows(capabilities.items.length);
   const applicationsImage = applications.image ?? DEFAULT_APPLICATIONS_IMAGE;
-  const v2 = content.layout === "v2";
+  const v2 = true;
   // v2 hero sits on a light panel (Figma 838:708); the classic hero is dark.
   // v2 breadcrumb: toned-down slate (passes AA on the light hero) so it sits back from the headline.
   const crumb = v2 ? "text-[#64748b] hover:text-[#080f12]" : "text-[#bdc4c8] hover:text-white";
@@ -184,7 +184,14 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               <TransformingHeading
                 as="h1"
                 text={hero.headline.join("\n")}
-                className={`type-hero ${v2 ? "max-w-[600px] text-[#080f12]" : "max-w-[1100px] text-[#f5f6f6]"}`}
+                className={`type-hero ${
+                  // headlineNoWrap: the headline array lines are the only breaks from sm up; phones still wrap.
+                  hero.headlineNoWrap ? "sm:whitespace-nowrap" : ""
+                } ${
+                  v2
+                    ? `${hero.headlineNoWrap ? "max-w-[600px] sm:max-w-none" : "max-w-[600px]"} text-[#080f12]`
+                    : "max-w-[1100px] text-[#f5f6f6]"
+                }`}
               />
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-12">
                 <p className={`type-body-lg ${v2 ? "max-w-[363px] text-[#080f12]" : "max-w-[820px] text-[#bdc4c8]"}`}>
@@ -301,7 +308,11 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               </h2>
             </div>
             {v2 ? (
-              <ListWithVisual items={capabilities.items} image={capabilities.image ?? DEFAULT_APPLICATIONS_IMAGE} nodeId="916:3998" />
+              <ListWithVisual
+                items={capabilities.items}
+                image={capabilities.image ?? applications.image ?? hero.image ?? DEFAULT_APPLICATIONS_IMAGE}
+                nodeId="916:3998"
+              />
             ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:flex lg:flex-col" data-node-id="840:775">
               {rows.map((count, rowIdx) => {

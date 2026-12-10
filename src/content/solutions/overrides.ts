@@ -82,4 +82,81 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       primary: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=ICCS%20demo%20request" },
     },
   },
+  // Website Content Doc, "SDRR" tab — same v2 structure as ICCS.
+  sdrr: {
+    layout: "v2",
+    seo: {
+      title: "SDRR — Integrated Mobile Surveillance & Command | Solutions | Rayonix",
+      description:
+        "A vehicle-mounted solution bringing together surveillance, sensing, counter drone capabilities with integrated command and control.",
+    },
+    hero: {
+      eyebrow: "SDRR · Sarva Drishti Rudra Rakshak",
+      headline: ["Integrated Mobile", "Surveillance & Command."],
+      headlineNoWrap: true,
+      intro:
+        "A vehicle-mounted solution bringing together surveillance, sensing, counter drone capabilities with integrated command and control.",
+      cta: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=SDRR%20demo%20request" },
+      image: {
+        src: "/assets/banners/solution-sdrr.webp",
+        alt: "SDRR — Sarva Drishti Rudra Rakshak vehicle-mounted surveillance system",
+      },
+      badge: "Solution: SDRR // Sarva Drishti Rudra Rakshak",
+    },
+    overview: {
+      heading: "SDRR extends integrated surveillance and situational awareness beyond fixed installations.",
+      paragraphs: [
+        "Security in dynamic and unfamiliar operational environments demands capabilities that extend beyond conventional, stationary systems.",
+        "With SDRR, we bring integrated surveillance, situational awareness and protection to a vehicle-mounted architecture.",
+      ],
+    },
+    stats: [
+      {
+        value: "Field Trials",
+        label: "Indian Army",
+        body: "Subjected to field trials with the Indian Army, marking a key milestone in the operational evaluation of SDRR.",
+      },
+      {
+        value: "Exercise Kharga Shakti",
+        label: "Military Exercise",
+        body: "Showcased during Exercise Kharga Shakti at Mahajan, highlighting our integrated mobile surveillance and security capabilities.",
+      },
+      {
+        value: "Army Day 2025",
+        label: "Defence Showcase",
+        body: "Featured at the Army Day Parade in January 2025, showcasing our capabilities in integrated mobile asset protection.",
+      },
+    ],
+    capabilitiesEyebrow: "Core Capabilities",
+    capabilities: {
+      heading: "Every Threat Detected. Every Layer Connected.",
+      items: [
+        {
+          title: "Mobile Command & Control",
+          body: "Centralised situational awareness and operational management through an integrated vehicle-mounted command centre.",
+        },
+        {
+          title: "Multi-Sensor Surveillance",
+          body: "Integrated radar and EO/IR technologies supporting continuous day and night surveillance.",
+        },
+        {
+          title: "Unmanned Aerial Surveillance",
+          body: "UAV-enabled reconnaissance and aerial situational awareness.",
+        },
+        {
+          title: "Counter-UAS Protection",
+          body: "Integrated counter-drone capabilities addressing aerial security requirements.",
+        },
+        {
+          title: "Operational Mobility",
+          body: "A mobile architecture designed to support security and surveillance across diverse terrains and operational environments.",
+        },
+      ],
+    },
+    cta: {
+      heading: "Integrated Security for Dynamic Environments.",
+      text: "Connect with our team to discuss your operational requirements.",
+      primary: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=SDRR%20demo%20request" },
+    },
+  },
 };
