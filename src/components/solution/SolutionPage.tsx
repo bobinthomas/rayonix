@@ -250,17 +250,30 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         </section>
 
         {/* v2 · Full-bleed visual (Figma 916:4068) */}
-        {v2 && hero.image && (
+        {v2 && (hero.video || hero.image) && (
           <section className="relative w-full mt-4 aspect-[1280/727] overflow-hidden bg-[#080f12]" aria-label={`${content.name} in the field`} data-node-id="916:4068">
-            <Image
-              src={hero.image.src}
-              alt={hero.image.alt}
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-[#10181c]/[0.17]" aria-hidden="true" />
+            {hero.video ? (
+              <video
+                src={hero.video.src}
+                poster={hero.video.poster ?? hero.image?.src}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            ) : hero.image ? (
+              <Image
+                src={hero.image.src}
+                alt={hero.image.alt}
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover object-top"
+              />
+            ) : null}
+            <div className="absolute inset-0 bg-[#10181c]/[0.17] pointer-events-none" aria-hidden="true" />
           </section>
         )}
 

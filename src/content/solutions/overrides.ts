@@ -172,6 +172,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       intro:
         "An integrated security solution combining AI-enabled identity recognition, movement monitoring and centralised intelligence management.",
       cta: { label: "Book a Demo", href: "mailto:info@rayonix.in?subject=GMTS%20demo%20request" },
+      image: {
+        src: "/assets/solutions/gmts-hero.png",
+        alt: "GMTS — Grid Monitoring & Tracking System",
+      },
       badge: "Solution: GMTS // Grid Monitoring & Tracking System",
     },
     overview: {
@@ -200,6 +204,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
     capabilitiesEyebrow: "Core Capabilities",
     capabilities: {
       heading: "Unified Checkpoint Intelligence.",
+      image: {
+        src: "/assets/solutions/gmts-cap.png",
+        alt: "GMTS checkpoint intelligence capabilities",
+      },
       items: [
         {
           title: "Real-Time Identity Recognition & Tracking",
@@ -315,6 +323,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       intro:
         "An integrated detection solution combining airborne sensing, multi-sensor intelligence and intelligent anomaly detection for early identification of concealed explosive threats.",
       cta: { label: "Book a Demo", href: "mailto:info@rayonix.in?subject=IED%20Detection%20demo%20request" },
+      image: {
+        src: "/assets/solutions/ied-hero.png",
+        alt: "Subsurface threat detection airborne sensing system",
+      },
       badge: "Solution: IED Detection // Multi-Sensor Subsurface Sensing",
     },
     overview: {
@@ -344,6 +356,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
     capabilitiesEyebrow: "Core Capabilities",
     capabilities: {
       heading: "Multi-Sensor Concealed Threat Detection.",
+      image: {
+        src: "/assets/solutions/ied-cap.png",
+        alt: "Multi-sensor detection architecture",
+      },
       items: [
         {
           title: "Concealed Threat Detection",
@@ -387,6 +403,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       intro:
         "A LiDAR-based surveillance solution designed to extend situational awareness across densely vegetated and visually obstructed environments.",
       cta: { label: "Book a Demo", href: "mailto:info@rayonix.in?subject=Foliage%20Penetration%20demo%20request" },
+      video: {
+        src: "/assets/foliage-penetration.mp4",
+        poster: "/assets/banners/solution-foliage-penetration.webp",
+      },
       badge: "Solution: Foliage Penetration // Through-Cover Spatial Sensing",
     },
     overview: {
@@ -416,6 +436,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
     capabilitiesEyebrow: "Core Capabilities",
     capabilities: {
       heading: "Through-Cover Spatial Intelligence.",
+      image: {
+        src: "/assets/solutions/foliage-penetration-cap.png",
+        alt: "Foliage Penetration LiDAR spatial sensing capabilities",
+      },
       items: [
         {
           title: "Through-Cover Surveillance",

@@ -39,6 +39,8 @@ export interface SolutionPageContent {
     secondaryCta?: SolutionLink;
     /** Hero visual. Without one, the tactical grid placeholder is shown. */
     image?: { src: string; alt: string };
+    /** Optional hero video (used in full-bleed v2 slot when provided). */
+    video?: { src: string; poster?: string };
     /** HUD badge text on the visual. */
     badge: string;
   };
