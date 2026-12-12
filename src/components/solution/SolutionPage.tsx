@@ -189,7 +189,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
                   hero.headlineNoWrap ? "sm:whitespace-nowrap" : ""
                 } ${
                   v2
-                    ? `${hero.headlineNoWrap ? "max-w-[600px] sm:max-w-none" : "max-w-[600px]"} text-[#080f12]`
+                    ? `${hero.headlineNoWrap ? "max-w-[1100px] sm:max-w-none" : "max-w-[1100px]"} text-[#080f12]`
                     : "max-w-[1100px] text-[#f5f6f6]"
                 }`}
               />
