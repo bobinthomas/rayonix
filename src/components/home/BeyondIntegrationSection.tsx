@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import CTAButton from "@/components/ui/CTAButton";
 
@@ -8,16 +9,19 @@ const subsidiaries = [
     name: "X Labs",
     description: "Inhouse - Research, innovation and technology development.",
     href: "/ecosystem/x-labs",
+    logo: "/assets/logo-xlabs.png",
   },
   {
     name: "neXr Optronics",
     description: "Electro-optical systems manufacturing.",
     href: "/ecosystem/nexr-optronics",
+    logo: "/assets/logo-nexr.png",
   },
   {
     name: "Mcray Xtend",
     description: "Advanced UAV Manufacturing",
     href: "/ecosystem/mcray-xtend",
+    logo: "/assets/logo-mcray-xtend.png",
   },
 ];
 
@@ -67,13 +71,26 @@ export default function BeyondIntegrationSection() {
                 />
 
                 {/* Content layer above the fill */}
-                <div className="relative z-10 h-full flex flex-col justify-between">
-                  <h3 className="subsidiary-title type-hero text-[#7f8a91] ">
-                    {item.name}
-                  </h3>
-                  <p className="subsidiary-desc type-h3 text-[#080f12] ">
-                    {item.description}
-                  </p>
+                <div className="relative z-10 h-full flex items-center justify-between gap-6 sm:gap-10">
+                  <div className="h-full flex flex-col justify-between min-w-0">
+                    <h3 className="subsidiary-title type-hero text-[#7f8a91] ">
+                      {item.name}
+                    </h3>
+                    <p className="subsidiary-desc type-h3 text-[#080f12] ">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="shrink-0">
+                    <div className="relative w-[110px] sm:w-[150px] h-[44px] sm:h-[56px]">
+                      <Image
+                        src={item.logo}
+                        alt={`${item.name} logo`}
+                        fill
+                        sizes="150px"
+                        className="object-contain grayscale opacity-75 transition-[filter,opacity] duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100"
+                      />
+                    </div>
+                  </div>
                 </div>
               </Link>
             );

@@ -32,13 +32,17 @@ export default function BattlespaceSection() {
       <div className="relative z-10 max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-16 lg:gap-[120px] justify-between py-12 lg:py-16">
         {/* Axion-style Transforming Heading: fits cleanly on a single line on all resolutions >= 1280px */}
         <div className="w-full">
-          <TransformingHeading
-            text="The Future of Defence Is Integrated"
-            accentDot={true}
-            accentColor="#e22328"
-            as="h2"
-            className="w-full type-hero text-[#f5f6f6] "
-          />
+          <h2 className="w-full type-hero text-[#f5f6f6]">
+            <TransformingHeading
+              text="The Future of Defence Is"
+              as="span"
+              className="text-[#f5f6f6]"
+            />{" "}
+            <span className="fx-jitter inline-block">
+              <span className="integrated-gradient font-bold">Integrated</span>
+            </span>
+            <span className="text-[#e22328] font-bold">.</span>
+          </h2>
         </div>
 
         {/* Editorial Text with scroll-driven gradient fill animation */}

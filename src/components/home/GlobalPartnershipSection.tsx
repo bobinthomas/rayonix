@@ -36,6 +36,15 @@ const countryMarkers: CountryMarker[] = [
     align: "center",
   },
   {
+    id: "france",
+    country: "France",
+    region: "Europe",
+    role: "Optical & Electro-Optical Systems",
+    origX: 676,
+    origY: 632,
+    align: "center",
+  },
+  {
     id: "sweden",
     country: "Sweden",
     region: "Northern Europe",
@@ -70,6 +79,15 @@ const countryMarkers: CountryMarker[] = [
     isHQ: true,
     origX: 1028,
     origY: 715,
+    align: "center",
+  },
+  {
+    id: "sri-lanka",
+    country: "Sri Lanka",
+    region: "South Asia",
+    role: "Maritime & Regional Defence Partnerships",
+    origX: 1044,
+    origY: 770,
     align: "center",
   },
   {

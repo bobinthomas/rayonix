@@ -141,7 +141,7 @@ export default function HeroSection() {
       <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col items-start gap-6 sm:gap-8 text-left pointer-events-auto">
         <h1 className="flex flex-col items-start gap-2 sm:gap-3">
           <span className="text-[32px] sm:text-5xl lg:text-[64px] font-bold leading-[1.05] tracking-[0.05em] text-[#f5f6f6]">
-            In<span className="text-[#7f8a91]">(Visible)</span> Warfare
+            In<span className="text-[#e22328]">(Visible)</span> Warfare
           </span>
           <span className="text-[22px] sm:text-[32px] lg:text-[43px] font-normal leading-snug tracking-[-0.01em] text-white">
             Intelligence Beyond Boundaries<span className="text-[#e22328]">.</span>

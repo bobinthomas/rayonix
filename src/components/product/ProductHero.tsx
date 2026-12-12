@@ -68,7 +68,7 @@ export default function ProductHero({ hero, breadcrumbs }: ProductHeroProps) {
         </nav>
 
         {/* Display Title and Intro */}
-        <div className="flex flex-col gap-6 lg:gap-8 max-w-[1230px]">
+        <div className="flex flex-col gap-6 lg:gap-8 max-w-[1230px] pb-[30px]">
           <TransformingHeading
             as="h1"
             text={hero.title}
@@ -79,7 +79,7 @@ export default function ProductHero({ hero, breadcrumbs }: ProductHeroProps) {
             <h2 className="type-h3 text-[#e22328] ">
               {hero.eyebrow}
             </h2>
-            <p className="type-body-lg text-[#bdc4c8] max-w-[1176px]">
+            <p className="type-body-lg text-[#bdc4c8] lg:max-w-[60%]">
               {hero.intro}
             </p>
           </div>

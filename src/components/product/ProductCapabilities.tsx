@@ -91,14 +91,14 @@ export default function ProductCapabilities({
       aria-label={capabilities.ariaLabel}
       data-node-id="527:2340"
     >
-      <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-16 lg:gap-20">
+      <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-8 lg:gap-10">
         {/* Section Header */}
         <div className="flex flex-col gap-3 max-w-[1200px]" data-node-id="527:2342">
           <h2 className="type-h2 text-[#080f12] ">
             {capabilities.heading}
           </h2>
           {capabilities.subheading && (
-            <p className="type-h3 text-[#475569] ">
+            <p className="text-[16px] font-normal leading-[1.6] text-[#475569] lg:max-w-[60%]">
               {capabilities.subheading}
             </p>
           )}
@@ -172,7 +172,7 @@ export default function ProductCapabilities({
 
         {/* Desktop (md+): Tab Container */}
         <div
-          className="hidden md:flex flex-col gap-6 w-full"
+          className="hidden md:flex flex-col gap-3 w-full"
           data-node-id="615:3203"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
@@ -205,13 +205,13 @@ export default function ProductCapabilities({
             id={`capability-panel-${active.id}`}
             role="tabpanel"
             aria-labelledby={`capability-tab-${active.id}`}
-            className="bg-white rounded-[4px] p-6 sm:p-10 lg:p-[48px] border border-[#e2e8f0] shadow-sm flex flex-col md:flex-row items-center justify-between gap-8 min-h-[260px] transition-colors duration-200"
+            className="bg-white rounded-[4px] p-6 sm:p-8 lg:px-10 lg:py-8 border border-[#e2e8f0] shadow-sm flex flex-col md:flex-row items-center justify-between gap-8 min-h-[180px] transition-colors duration-200"
           >
-            <div key={active.id} className="flex flex-col gap-2 max-w-[850px] anim-fade-up">
+            <div key={active.id} className="flex flex-col gap-2 lg:max-w-[60%] anim-fade-up">
               <h3 className="type-h3 text-[#080f12] ">
                 {active.title}
               </h3>
-              <p className="type-body text-[#475569] ">
+              <p className="text-[16px] font-normal leading-[1.6] text-[#475569]">
                 {active.description}
               </p>
             </div>

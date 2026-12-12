@@ -163,7 +163,7 @@ export default function MissionArchitectureSection() {
       >
         {/* Background Image: detect-decide-respond-bg.webp matching user specification */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="relative w-full h-full opacity-45">
+          <div className="relative w-full h-full opacity-85">
             <Image
               src="/assets/detect-decide-respond-bg.webp"
               alt="Tactical Mission Equipment"
@@ -174,8 +174,8 @@ export default function MissionArchitectureSection() {
             />
           </div>
           {/* Edge Vignette Gradients */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080f12]/90 via-transparent to-[#080f12]/90" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#080f12]/80 via-transparent to-[#080f12]/80" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#080f12]/55 via-transparent to-[#080f12]/55" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#080f12]/45 via-transparent to-[#080f12]/45" />
         </div>
 
         {/* Inner Content Grid */}

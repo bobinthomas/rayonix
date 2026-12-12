@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
+import { Pause, Play } from "lucide-react";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 import PillTab from "@/components/ui/PillTab";
 import { CAPABILITIES_INTRO } from "@/content/capabilities";
@@ -207,9 +208,7 @@ export default function EcosystemSection() {
       className="relative w-full bg-[#f5f6f6] py-16 lg:py-[50px] overflow-hidden"
       aria-label="One Connected Defence Ecosystem"
       data-node-id="210:1961"
-      onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => {
-        setIsPaused(false);
         setHoveredCardIndex(null);
       }}
     >
@@ -445,6 +444,32 @@ export default function EcosystemSection() {
               );
             })}
           </div>
+        </div>
+
+        {/* Play / Pause Icon Controls below carousel */}
+        <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex justify-center items-center gap-1 -mt-4">
+          <button
+            type="button"
+            onClick={() => setIsPaused(false)}
+            aria-label="Play ecosystem carousel"
+            aria-pressed={!isPaused}
+            className={`p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328] ${
+              !isPaused ? "text-[#e22328]" : "text-[#7f8a91]/55 hover:text-[#080f12]"
+            }`}
+          >
+            <Play className="size-3.5 fill-current" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsPaused(true)}
+            aria-label="Pause ecosystem carousel"
+            aria-pressed={isPaused}
+            className={`p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328] ${
+              isPaused ? "text-[#e22328]" : "text-[#7f8a91]/55 hover:text-[#080f12]"
+            }`}
+          >
+            <Pause className="size-3.5 fill-current" aria-hidden="true" />
+          </button>
         </div>
       </div>
     </section>

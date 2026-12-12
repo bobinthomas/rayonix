@@ -300,7 +300,7 @@ export default function ExploreSection({ stories = homepageNews }: { stories?: N
               {stories.map((story, i) => (
                 <div key={story.slug} className="w-full md:w-[calc(50%-12px)] shrink-0 snap-start flex">
                   <NewsCard
-                    variant={i === 0 ? "red" : i % 2 === 1 ? "slate" : "deep"}
+                    variant={i % 2 === 0 ? "slate" : "deep"}
                     title={story.title}
                     imageSrc={story.image?.src}
                     imageAlt={story.image?.alt ?? ""}
