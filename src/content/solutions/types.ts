@@ -60,6 +60,8 @@ export interface SolutionPageContent {
     items: SolutionItem[];
     /** v2: visual beside the list. Falls back to the template image. */
     image?: { src: string; alt: string };
+    /** v2: optional video beside the list instead of a static image. */
+    video?: { src: string; poster?: string };
   };
   applications: {
     heading: string;

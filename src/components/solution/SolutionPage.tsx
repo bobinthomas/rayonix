@@ -85,10 +85,12 @@ function ApplicationItem({ item, index }: { item: SolutionItem; index: number })
 function ListWithVisual({
   items,
   image,
+  video,
   nodeId,
 }: {
   items: SolutionItem[];
   image: { src: string; alt: string };
+  video?: { src: string; poster?: string };
   nodeId?: string;
 }) {
   return (
@@ -99,13 +101,26 @@ function ListWithVisual({
         ))}
       </ol>
       <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:w-[560px] lg:shrink-0 rounded-[8px] overflow-hidden border border-[#253035] bg-[#10181c]">
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="(min-width: 1024px) 560px, 100vw"
-          className="object-cover object-center"
-        />
+        {video ? (
+          <video
+            src={video.src}
+            poster={video.poster ?? image.src}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        ) : (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="(min-width: 1024px) 560px, 100vw"
+            className="object-cover object-center"
+          />
+        )}
         <div className="absolute bottom-4 left-4 size-4 border-b-2 border-l-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
         <div className="absolute bottom-4 right-4 size-4 border-b-2 border-r-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
       </div>
@@ -311,6 +326,7 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
               <ListWithVisual
                 items={capabilities.items}
                 image={capabilities.image ?? applications.image ?? hero.image ?? DEFAULT_APPLICATIONS_IMAGE}
+                video={capabilities.video}
                 nodeId="916:3998"
               />
             ) : (

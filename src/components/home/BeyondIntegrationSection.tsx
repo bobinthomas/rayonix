@@ -10,18 +10,21 @@ const subsidiaries = [
     description: "Inhouse - Research, innovation and technology development.",
     href: "/ecosystem/x-labs",
     logo: "/assets/logo-xlabs.png",
+    hoverLogo: "/assets/logo-xlabs-hover.png",
   },
   {
     name: "neXr Optronics",
     description: "Electro-optical systems manufacturing.",
     href: "/ecosystem/nexr-optronics",
     logo: "/assets/logo-nexr.png",
+    hoverLogo: "/assets/logo-nexr-hover.png",
   },
   {
     name: "Mcray Xtend",
     description: "Advanced UAV Manufacturing",
     href: "/ecosystem/mcray-xtend",
     logo: "/assets/logo-mcray-xtend.png",
+    hoverLogo: "/assets/logo-mcray-xtend-hover.png",
   },
 ];
 
@@ -71,7 +74,7 @@ export default function BeyondIntegrationSection() {
                 />
 
                 {/* Content layer above the fill */}
-                <div className="relative z-10 h-full flex items-center justify-between gap-6 sm:gap-10">
+                <div className="relative z-10 h-full flex items-start justify-between gap-6 sm:gap-10">
                   <div className="h-full flex flex-col justify-between min-w-0">
                     <h3 className="subsidiary-title type-hero text-[#7f8a91] ">
                       {item.name}
@@ -80,14 +83,22 @@ export default function BeyondIntegrationSection() {
                       {item.description}
                     </p>
                   </div>
-                  <div className="shrink-0">
-                    <div className="relative w-[110px] sm:w-[150px] h-[44px] sm:h-[56px]">
+                  <div className="shrink-0 pt-1">
+                    <div className="relative w-[120px] sm:w-[160px] h-[44px] sm:h-[56px]">
                       <Image
                         src={item.logo}
                         alt={`${item.name} logo`}
                         fill
-                        sizes="150px"
-                        className="object-contain grayscale opacity-75 transition-[filter,opacity] duration-300 ease-out group-hover:grayscale-0 group-hover:opacity-100"
+                        sizes="160px"
+                        className="object-contain object-right grayscale opacity-75 transition-opacity duration-300 ease-out group-hover:opacity-0"
+                      />
+                      <Image
+                        src={item.hoverLogo}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="160px"
+                        className="object-contain object-right opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
                       />
                     </div>
                   </div>

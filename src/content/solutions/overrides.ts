@@ -344,6 +344,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
     capabilitiesEyebrow: "Core Capabilities",
     capabilities: {
       heading: "Multi-Sensor Concealed Threat Detection.",
+      image: {
+        src: "/assets/solutions/ied-cap.png",
+        alt: "Multi-sensor detection architecture",
+      },
       items: [
         {
           title: "Concealed Threat Detection",
@@ -416,6 +420,10 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
     capabilitiesEyebrow: "Core Capabilities",
     capabilities: {
       heading: "Through-Cover Spatial Intelligence.",
+      video: {
+        src: "/assets/foliage-penetration.mp4",
+        poster: "/assets/banners/solution-foliage-penetration.webp",
+      },
       items: [
         {
           title: "Through-Cover Surveillance",

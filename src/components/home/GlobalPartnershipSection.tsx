@@ -259,13 +259,13 @@ export default function GlobalPartnershipSection() {
                 {/* Tactical Military HUD Tooltip via SVG foreignObject */}
                 {isHovered && (
                   <foreignObject
-                    x={marker.align === "left" ? 0 : marker.align === "right" ? -240 : -120}
-                    y={-92}
-                    width={240}
-                    height={86}
+                    x={marker.align === "left" ? 0 : marker.align === "right" ? -180 : -90}
+                    y={-52}
+                    width={180}
+                    height={46}
                     className="overflow-visible pointer-events-none"
                   >
-                    <div className="relative bg-[#080f12]/95 backdrop-blur-md px-3.5 py-2 rounded-[2px] border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.85)] min-w-[200px] max-w-[240px] whitespace-normal select-none">
+                    <div className="relative bg-[#080f12]/95 backdrop-blur-md px-3.5 py-2 rounded-[2px] border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.85)] whitespace-nowrap select-none inline-flex items-center justify-between gap-2.5 w-full">
                       {/* Corner Hairline Brackets */}
                       <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-[#e22328]" />
                       <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-[#e22328]" />
@@ -273,7 +273,7 @@ export default function GlobalPartnershipSection() {
                       <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-[#e22328]" />
 
                       {/* Header Row: Country Name + Status Indicator */}
-                      <div className="flex items-center justify-between gap-2 pb-1 border-b border-white/10">
+                      <div className="flex items-center justify-between gap-2 w-full">
                         <div className="flex items-center gap-1.5">
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
@@ -290,11 +290,6 @@ export default function GlobalPartnershipSection() {
                           </span>
                         )}
                       </div>
-
-                      {/* Role & Tactical Capability */}
-                      <p className="text-[11px] text-[#bdc4c8] font-mono tracking-tight leading-snug mt-1.5">
-                        {marker.role}
-                      </p>
 
                       {/* Downward Pointer Notch */}
                       <div
