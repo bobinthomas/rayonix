@@ -1,123 +1,14 @@
 "use client";
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import TransformingHeading from "@/components/ui/TransformingHeading";
+import MarkerPopup from "./global-map/MarkerPopup";
+import { countryMarkers, type CountryMarker } from "./global-map/markers";
 
-interface CountryMarker {
-  id: string;
-  country: string;
-  region: string;
-  role: string;
-  isHQ?: boolean;
-  // Exact continental pixel coordinates on the 1408 x 1369 World Map 2.png
-  origX: number;
-  origY: number;
-  align?: "left" | "center" | "right";
-}
-
-const countryMarkers: CountryMarker[] = [
-  {
-    id: "usa",
-    country: "United States",
-    region: "North America",
-    role: "Strategic AI & Unmanned Systems",
-    origX: 325,
-    origY: 608,
-    align: "left",
-  },
-  {
-    id: "uk",
-    country: "United Kingdom",
-    region: "Europe",
-    role: "Defence Avionics & Communication",
-    origX: 662,
-    origY: 605,
-    align: "center",
-  },
-  {
-    id: "france",
-    country: "France",
-    region: "Europe",
-    role: "Optical & Electro-Optical Systems",
-    origX: 676,
-    origY: 632,
-    align: "center",
-  },
-  {
-    id: "sweden",
-    country: "Sweden",
-    region: "Northern Europe",
-    role: "Ground Penetrating Radar & Sensor Systems",
-    origX: 765,
-    origY: 565,
-    align: "center",
-  },
-  {
-    id: "south-africa",
-    country: "South Africa",
-    region: "Africa",
-    role: "Tactical Mobility & Border Surveillance",
-    origX: 775,
-    origY: 875,
-    align: "center",
-  },
-  {
-    id: "israel",
-    country: "Israel",
-    region: "Middle East",
-    role: "Battle-Tested Electro-Optics & C-UAS",
-    origX: 828,
-    origY: 660,
-    align: "center",
-  },
-  {
-    id: "india",
-    country: "India",
-    region: "South Asia",
-    role: "Rayonix Central Command & Integration Hub",
-    isHQ: true,
-    origX: 1028,
-    origY: 715,
-    align: "center",
-  },
-  {
-    id: "sri-lanka",
-    country: "Sri Lanka",
-    region: "South Asia",
-    role: "Maritime & Regional Defence Partnerships",
-    origX: 1044,
-    origY: 770,
-    align: "center",
-  },
-  {
-    id: "singapore",
-    country: "Singapore",
-    region: "Southeast Asia",
-    role: "Robotics & Subsurface Intelligence",
-    origX: 1136,
-    origY: 795,
-    align: "center",
-  },
-  {
-    id: "japan",
-    country: "Japan",
-    region: "East Asia",
-    role: "Precision Photonics & Edge Compute",
-    origX: 1335,
-    origY: 625,
-    align: "right",
-  },
-  {
-    id: "australia",
-    country: "Australia",
-    region: "Oceania",
-    role: "Maritime Domain Awareness & Early Warning",
-    origX: 1320,
-    origY: 890,
-    align: "right",
-  },
-];
+/** 3D globe (three.js): client only, loaded when the section approaches the viewport on md+ screens. */
+const Globe3D = dynamic(() => import("./global-map/Globe3D"), { ssr: false });
 
 // Partner logos, in Figma display order (7 per row from md up: 14 logos = 2 equal rows; 2 per row on mobile).
 const partners = [
@@ -137,51 +28,84 @@ const partners = [
   { name: "Tyndall FX", file: "tyndall-fx" },
 ];
 
-/** Auto tour: each marker is highlighted with its popup in turn (west → east, array order). */
-const TOUR_STEP_MS = 3200;
+/** Auto tour step on the flat map: each marker is highlighted with its popup in turn (west → east). */
+const FLAT_STEP_MS = 3200;
+/** Auto tour step on the globe: ~1.6 s turn + hold with the popup open. */
+const GLOBE_STEP_MS = 4800;
 /** After a tap (touch has no mouseleave), the tapped marker stays open this long before the tour resumes. */
 const TAP_HOLD_MS = 6000;
 
-// Popup box in SVG user units (the map is scaled with the 1408-wide viewBox).
+// Flat map popup box in SVG user units (the map is scaled with the 1408-wide viewBox).
 const POPUP_W = 260;
 const POPUP_H = 96;
+
+/** The globe is used from md up, with motion allowed and WebGL available; otherwise the flat map. */
+function canUseGlobe() {
+  if (!window.matchMedia("(min-width: 768px)").matches) return false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 export default function GlobalPartnershipSection() {
   // Marker the visitor is pointing at, focusing or has tapped; pauses the tour.
   const [userMarker, setUserMarker] = useState<string | null>(null);
   const [tourIndex, setTourIndex] = useState(0);
   const [inView, setInView] = useState(false);
+  const [nearView, setNearView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  // Globe: eligible on this device, and ready (first frame drawn) for the crossfade.
+  const [globeWanted, setGlobeWanted] = useState(false);
+  const [globeReady, setGlobeReady] = useState(false);
+  const [globeFailed, setGlobeFailed] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const markerRefs = useRef<Record<string, SVGGElement | null>>({});
   const tapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // Popup side, measured on screen: the map is cropped (slice) on narrow screens, so the static
-  // `align` hint can push the popup off the edge.
+  // Flat map popup side, measured on screen: the map is cropped (slice) on narrow screens.
   const [popupAlign, setPopupAlign] = useState<CountryMarker["align"]>("center");
 
+  const globeMode = globeWanted && globeReady && !globeFailed;
   const touring = inView && !reducedMotion;
-  const activeMarker = userMarker ?? (touring ? countryMarkers[tourIndex].id : null);
+  const tourMarker = countryMarkers[tourIndex];
+  const activeMarker = userMarker ?? (touring ? tourMarker.id : null);
   const activePopup = countryMarkers.find((m) => m.id === activeMarker) ?? null;
 
-  // Run the tour only while the section is on screen.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return;
+    // Tour runs only while the section is on screen; the globe loads a little before that.
     const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    const near = new IntersectionObserver(([entry]) => entry.isIntersecting && setNearView(true), { rootMargin: "600px 0px" });
     io.observe(el);
-    return () => io.disconnect();
+    near.observe(el);
+    return () => {
+      io.disconnect();
+      near.disconnect();
+    };
   }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(mq.matches);
+    const wide = window.matchMedia("(min-width: 768px)");
+    const update = () => {
+      setReducedMotion(mq.matches);
+      setGlobeWanted(canUseGlobe());
+    };
     update();
     mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
+    wide.addEventListener("change", update);
+    return () => {
+      mq.removeEventListener("change", update);
+      wide.removeEventListener("change", update);
+    };
   }, []);
 
-  /** Is the marker inside the visible width of the section? (Narrow screens crop the map's sides.) */
+  /** Flat map only: is the marker inside the visible width of the section? (Narrow screens crop the map.) */
   const isOnScreen = (id: string) => {
     const el = markerRefs.current[id];
     const box = sectionRef.current?.getBoundingClientRect();
@@ -193,33 +117,38 @@ export default function GlobalPartnershipSection() {
 
   useEffect(() => {
     if (!touring || userMarker) return;
-    const id = setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      setTourIndex((i) => {
-        // Next marker that is actually on screen; stay put if none is.
-        for (let step = 1; step <= countryMarkers.length; step++) {
-          const next = (i + step) % countryMarkers.length;
-          if (isOnScreen(countryMarkers[next].id)) return next;
-        }
-        return i;
-      });
-    }, TOUR_STEP_MS);
+    const id = setInterval(
+      () => {
+        if (document.visibilityState !== "visible") return;
+        setTourIndex((i) => {
+          // The globe turns to every marker; the flat map skips markers cropped off screen.
+          for (let step = 1; step <= countryMarkers.length; step++) {
+            const next = (i + step) % countryMarkers.length;
+            if (globeMode || isOnScreen(countryMarkers[next].id)) return next;
+          }
+          return i;
+        });
+      },
+      globeMode ? GLOBE_STEP_MS : FLAT_STEP_MS,
+    );
     return () => clearInterval(id);
-  }, [touring, userMarker]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [touring, userMarker, globeMode]);
 
-  // When the tour (re)starts, skip ahead if the current marker is cropped off screen (e.g. USA on phones).
+  // Flat map: when the tour (re)starts, skip ahead if the current marker is cropped off screen (e.g. USA on phones).
   useEffect(() => {
-    if (!touring) return;
+    if (!touring || globeMode) return;
     setTourIndex((i) => {
       if (isOnScreen(countryMarkers[i].id)) return i;
       const first = countryMarkers.findIndex((m) => isOnScreen(m.id));
       return first === -1 ? i : first;
     });
-  }, [touring]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [touring, globeMode]);
 
-  // Place the popup so it stays inside the section horizontally.
+  // Flat map: place the popup so it stays inside the section horizontally.
   useLayoutEffect(() => {
-    if (!activePopup) return;
+    if (!activePopup || globeMode) return;
     const el = markerRefs.current[activePopup.id];
     const box = sectionRef.current?.getBoundingClientRect();
     const scale = svgRef.current?.getScreenCTM()?.a ?? 1;
@@ -230,30 +159,48 @@ export default function GlobalPartnershipSection() {
     if (x - half < box.left + 8) setPopupAlign("left");
     else if (x + half > box.right - 8) setPopupAlign("right");
     else setPopupAlign(activePopup.align ?? "center");
-  }, [activePopup]);
+  }, [activePopup, globeMode]);
 
-  useEffect(() => () => {
-    if (tapTimer.current) clearTimeout(tapTimer.current);
-  }, []);
+  useEffect(
+    () => () => {
+      if (tapTimer.current) clearTimeout(tapTimer.current);
+    },
+    [],
+  );
 
-  /** Visitor takes over: show this marker and continue the tour from it afterwards. */
-  const holdMarker = (id: string) => {
-    if (tapTimer.current) clearTimeout(tapTimer.current);
-    setUserMarker(id);
-    setTourIndex(countryMarkers.findIndex((m) => m.id === id));
-  };
-  const releaseMarker = () => {
-    if (tapTimer.current) clearTimeout(tapTimer.current);
-    setUserMarker(null);
-  };
-  // Touch fires mouseenter and click together, so a tap always opens (never toggles) and holds the popup.
-  const tapMarker = (id: string) => {
-    holdMarker(id);
-    tapTimer.current = setTimeout(() => {
+  /** Visitor points at a marker: show it and pause the tour (the tour continues from it afterwards). */
+  const holdMarker = useCallback((id: string, moveTour: boolean) => {
+    if (tapTimer.current) {
+      clearTimeout(tapTimer.current);
       tapTimer.current = null;
-      setUserMarker(null);
-    }, TAP_HOLD_MS);
-  };
+    }
+    setUserMarker(id);
+    if (moveTour) setTourIndex(countryMarkers.findIndex((m) => m.id === id));
+  }, []);
+  const releaseMarker = useCallback(() => {
+    if (tapTimer.current) {
+      clearTimeout(tapTimer.current);
+      tapTimer.current = null;
+    }
+    setUserMarker(null);
+  }, []);
+  /** Tap / click / Enter: open and hold the marker (touch fires mouseenter and click together, so never toggle). */
+  const tapMarker = useCallback(
+    (id: string) => {
+      holdMarker(id, true);
+      tapTimer.current = setTimeout(() => {
+        tapTimer.current = null;
+        setUserMarker(null);
+      }, TAP_HOLD_MS);
+    },
+    [holdMarker],
+  );
+
+  // Globe callbacks: hovering shows the popup in place (turning under the cursor would be jumpy);
+  // clicking or focusing turns the globe to the marker.
+  const onGlobeHover = useCallback((id: string | null) => (id ? holdMarker(id, false) : releaseMarker()), [holdMarker, releaseMarker]);
+  const onGlobeReady = useCallback(() => setGlobeReady(true), []);
+  const onGlobeError = useCallback(() => setGlobeFailed(true), []);
 
   return (
     <section
@@ -262,12 +209,36 @@ export default function GlobalPartnershipSection() {
       aria-label="Global Technology and Indian Defence Capability"
       data-node-id="354:2941"
     >
-      {/* 1. Background 3D Sci-Fi World Map & Tactical Markers inside Unified SVG Coordinate Space
-          Using World Map 2.png (1408x1369). The top portion (0-450px) naturally blends into #071629
-          providing organic dark breathing room for the header text. All markers are locked to their
-          continental landmasses in the shared 1408x1369 coordinate space. The whole SVG drifts slowly
-          (.map-drift) and an auto tour highlights each marker with its popup in turn. */}
-      <div className="absolute inset-0 select-none overflow-hidden pointer-events-none">
+      {/* 1a. 3D globe (md+, motion allowed, WebGL). Fades in over the flat map once its first frame is drawn. */}
+      {globeWanted && nearView && !globeFailed && (
+        <div
+          className={`absolute inset-0 select-none transition-opacity duration-700 ${globeReady ? "opacity-100" : "opacity-0"}`}
+          role="region"
+          aria-label="Interactive Global Defence Network Map"
+        >
+          <Globe3D
+            markers={countryMarkers}
+            targetId={tourMarker.id}
+            popupId={activeMarker}
+            running={inView}
+            onHover={onGlobeHover}
+            onSelect={tapMarker}
+            onReady={onGlobeReady}
+            onError={onGlobeError}
+          />
+        </div>
+      )}
+
+      {/* 1b. Flat map (phones, reduced motion, no WebGL, and the placeholder until the globe is ready):
+          World Map 2.png (1408x1369) with markers locked to their landmasses in the shared 1408x1369
+          coordinate space. The whole SVG drifts slowly (.map-drift) and an auto tour highlights each
+          marker with its popup in turn. */}
+      <div
+        className={`absolute inset-0 select-none overflow-hidden pointer-events-none transition-[opacity,visibility] duration-700 ${
+          globeMode ? "opacity-0 invisible" : "opacity-100 visible"
+        }`}
+        aria-hidden={globeMode || undefined}
+      >
         <svg
           viewBox="0 0 1408 1369"
           preserveAspectRatio="xMidYMin slice"
@@ -283,12 +254,7 @@ export default function GlobalPartnershipSection() {
           </defs>
 
           {/* Base Map Graphic — World Map 2 */}
-          <image
-            href="/assets/world-map-2.webp"
-            width={1408}
-            height={1369}
-            preserveAspectRatio="none"
-          />
+          <image href="/assets/world-map-2.webp" width={1408} height={1369} preserveAspectRatio="none" />
 
           {/* Pinned Tactical Markers — Coincident with map landmasses at all viewports */}
           {countryMarkers.map((marker) => {
@@ -301,14 +267,14 @@ export default function GlobalPartnershipSection() {
                 }}
                 transform={`translate(${marker.origX}, ${marker.origY})`}
                 className={`cursor-pointer focus:outline-none group ${isActive ? "is-active" : ""}`}
-                style={{ pointerEvents: "all" }}
+                style={{ pointerEvents: globeMode ? "none" : "all" }}
                 role="button"
-                tabIndex={0}
+                tabIndex={globeMode ? -1 : 0}
                 aria-label={`${marker.country}: ${marker.role}`}
-                onMouseEnter={() => holdMarker(marker.id)}
+                onMouseEnter={() => holdMarker(marker.id, true)}
                 onMouseLeave={releaseMarker}
                 onClick={() => tapMarker(marker.id)}
-                onFocus={() => holdMarker(marker.id)}
+                onFocus={() => holdMarker(marker.id, true)}
                 onBlur={releaseMarker}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -320,7 +286,7 @@ export default function GlobalPartnershipSection() {
                 <title>{`${marker.country}: ${marker.role}`}</title>
 
                 {/* Expanded hit target circle — 32px radius (64px diameter) */}
-                <circle r={32} fill="#000000" fillOpacity={0.001} style={{ pointerEvents: "all" }} />
+                <circle r={32} fill="#000000" fillOpacity={0.001} />
 
                 {/* SMIL Animated Radar Pulse Ring */}
                 <circle r={marker.isHQ ? 5 : 4} fill="#e22328" style={{ pointerEvents: "none" }}>
@@ -348,7 +314,7 @@ export default function GlobalPartnershipSection() {
 
                 {/* Secondary Ring */}
                 <circle
-                  r={isActive ? (marker.isHQ ? 11 : 9) : (marker.isHQ ? 8 : 6)}
+                  r={isActive ? (marker.isHQ ? 11 : 9) : marker.isHQ ? 8 : 6}
                   fill="#e22328"
                   fillOpacity={isActive ? 0.4 : marker.isHQ ? 0.35 : 0.2}
                   stroke="#e22328"
@@ -360,7 +326,7 @@ export default function GlobalPartnershipSection() {
 
                 {/* Core Solid Red Target Dot */}
                 <circle
-                  r={isActive ? (marker.isHQ ? 6 : 5) : (marker.isHQ ? 4.5 : 3.5)}
+                  r={isActive ? (marker.isHQ ? 6 : 5) : marker.isHQ ? 4.5 : 3.5}
                   fill="#e22328"
                   filter="url(#hud-glow-red)"
                   className="transition-all duration-300 motion-reduce:transition-none"
@@ -369,64 +335,23 @@ export default function GlobalPartnershipSection() {
 
                 {/* Inner Center White Dot */}
                 <circle r={marker.isHQ ? 1.8 : 1.4} fill="#ffffff" fillOpacity={0.95} style={{ pointerEvents: "none" }} />
-
               </g>
             );
           })}
 
-          {/* Popup layer: drawn after every marker so it always sits on top of neighbouring markers. */}
-          {activePopup && (
+          {/* Popup layer: drawn after every marker so it always sits on top of neighbouring markers.
+              The box sits at the bottom of the foreignObject so the notch touches the marker. */}
+          {activePopup && !globeMode && (
             <g transform={`translate(${activePopup.origX}, ${activePopup.origY})`} style={{ pointerEvents: "none" }}>
-              {/* Tactical HUD popup (country + role) via SVG foreignObject; the box sits at the bottom of the
-                  foreignObject so the notch always touches the marker whatever the text height. */}
               <foreignObject
                 x={popupAlign === "left" ? -24 : popupAlign === "right" ? -POPUP_W + 24 : -POPUP_W / 2}
                 y={-POPUP_H - 14}
                 width={POPUP_W}
                 height={POPUP_H}
                 className="overflow-visible pointer-events-none"
-                aria-hidden="true"
               >
                 <div className="flex h-full w-full flex-col justify-end">
-                  <div
-                    key={activePopup.id}
-                    className="map-popup-in relative bg-[#080f12]/95 backdrop-blur-md px-3.5 py-2.5 rounded-[2px] border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.85)] select-none flex flex-col gap-1 w-full"
-                  >
-                    {/* Corner Hairline Brackets */}
-                    <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-[#e22328]" />
-                    <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-[#e22328]" />
-                    <div className="absolute bottom-0 left-0 w-1.5 h-1.5 border-b border-l border-[#e22328]" />
-                    <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-[#e22328]" />
-
-                    {/* Header Row: Country Name + HQ tag */}
-                    <div className="flex items-center justify-between gap-2 w-full">
-                      <div className="flex items-center gap-1.5">
-                        <span className={`w-1.5 h-1.5 rounded-full bg-[#e22328] ${activePopup.isHQ ? "animate-pulse" : ""}`} />
-                        <span className="text-[13px] font-bold text-[#f5f6f6] tracking-wide uppercase font-sans">
-                          {activePopup.country}
-                        </span>
-                      </div>
-                      {activePopup.isHQ && (
-                        <span className="text-[9px] font-mono tracking-wider px-1 bg-[#e22328]/20 text-[#e22328] font-bold border border-[#e22328]/40 rounded-[2px]">
-                          HQ
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Role */}
-                    <span className="text-[11px] leading-[15px] text-[#bdc4c8] font-sans">{activePopup.role}</span>
-
-                    {/* Downward Pointer Notch */}
-                    <div
-                      className={`absolute top-full w-2 h-2 -mt-1 bg-[#080f12] border-r border-b border-white/20 rotate-45 ${
-                        popupAlign === "left"
-                          ? "left-[20px]"
-                          : popupAlign === "right"
-                          ? "right-[20px]"
-                          : "left-1/2 -translate-x-1/2"
-                      }`}
-                    />
-                  </div>
+                  <MarkerPopup key={activePopup.id} marker={activePopup} align={popupAlign ?? "center"} className="w-full" />
                 </div>
               </foreignObject>
             </g>
