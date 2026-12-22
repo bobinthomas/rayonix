@@ -4,7 +4,7 @@ import type { SolutionPageContent } from "../types";
 
 export const videoAnalytics: SolutionPageContent = {
   "slug": "video-analytics",
-  "category": "Enterprise",
+  "category": "Civil and Industrial Applications",
   "name": "AI Video Analytics",
   "seo": {
     "title": "AI Video Analytics — AIBOX | Solutions | Rayonix",

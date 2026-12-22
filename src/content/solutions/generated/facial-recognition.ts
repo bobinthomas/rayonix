@@ -4,7 +4,7 @@ import type { SolutionPageContent } from "../types";
 
 export const facialRecognition: SolutionPageContent = {
   "slug": "facial-recognition",
-  "category": "Enterprise",
+  "category": "Civil and Industrial Applications",
   "name": "SEEKER",
   "seo": {
     "title": "SEEKER — AI-Powered Facial Recognition System | Solutions | Rayonix",

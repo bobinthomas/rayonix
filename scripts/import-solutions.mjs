@@ -30,8 +30,8 @@ const PAGES = [
   { tab: "t.ad4vnxy16r3", slug: "foliage-penetration", category: "Defence & Homeland", name: "Foliage Penetration", eyebrow: "Foliage Penetration · Through-Cover Surveillance Module" },
   { tab: "t.70yvoftifqyh", slug: "warrior-drone-buddy", category: "Defence & Homeland", name: "Warrior Drone Buddy", eyebrow: "Warrior Drone Buddy · Tactical Drone System" },
   { tab: "t.hkq5mu84kuf7", slug: "critical-infrastructure-protection", category: "Critical Infrastructure Protection", name: "Critical Infrastructure Protection", eyebrow: "Critical Infrastructure Protection" },
-  { tab: "t.1g5gf9n0e1kr", slug: "facial-recognition", category: "Enterprise", name: "SEEKER", eyebrow: "SEEKER · AI-Powered Facial Recognition System" },
-  { tab: "t.i003hjpskym7", slug: "video-analytics", category: "Enterprise", name: "AI Video Analytics", eyebrow: "AI Video Analytics · AIBOX" },
+  { tab: "t.1g5gf9n0e1kr", slug: "facial-recognition", category: "Civil and Industrial Applications", name: "SEEKER", eyebrow: "SEEKER · AI-Powered Facial Recognition System" },
+  { tab: "t.i003hjpskym7", slug: "video-analytics", category: "Civil and Industrial Applications", name: "AI Video Analytics", eyebrow: "AI Video Analytics · AIBOX" },
 ];
 
 const OUT_DIR = path.join(process.cwd(), "src/content/solutions/generated");

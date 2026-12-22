@@ -8,7 +8,7 @@ import type { SolutionPageContent } from "./types";
 
 export const forestSurveillance: SolutionPageContent = {
   slug: "forest-surveillance",
-  category: "Critical Infrastructure Protection",
+  category: "Civil and Industrial Applications",
   name: "Forest Surveillance",
   layout: "v2",
   seo: {
@@ -88,7 +88,7 @@ export const forestSurveillance: SolutionPageContent = {
 
 export const pollutionMonitoring: SolutionPageContent = {
   slug: "pollution-monitoring",
-  category: "Critical Infrastructure Protection",
+  category: "Civil and Industrial Applications",
   name: "Pollution Monitoring",
   layout: "v2",
   seo: {

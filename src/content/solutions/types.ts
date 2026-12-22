@@ -20,7 +20,7 @@ export interface SolutionPageContent {
   /** URL slug: /solutions/<slug> */
   slug: string;
   /** Mega menu group, shown as the third breadcrumb. */
-  category: "Defence & Homeland" | "Critical Infrastructure Protection" | "Enterprise";
+  category: "Defence & Homeland" | "Critical Infrastructure Protection" | "Civil and Industrial Applications";
   /** Short name used in breadcrumbs and the hero HUD (e.g. "ICCS"). */
   name: string;
 

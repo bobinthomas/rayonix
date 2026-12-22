@@ -8,6 +8,7 @@ import CTAButton from "@/components/ui/CTAButton";
 import Reveal from "@/components/ui/Reveal";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 import { megaMenuData } from "@/content/mega-menu";
+import { solutionGroupId } from "@/content/solutions/groups";
 import { contactHref } from "@/content/site";
 
 const HERO = {
@@ -39,7 +40,7 @@ const GROUP_DESCRIPTIONS: Record<string, string> = {
   "critical-infra":
     "Multi-sensor perimeter defence, autonomous surveillance, and rapid threat assessment protecting strategic national and industrial assets.",
   enterprise:
-    "AI-driven facial recognition and intelligent video analytics delivering real-time situational awareness across large-scale enterprise environments.",
+    "AI-driven forest surveillance, environmental and pollution monitoring, facial recognition and intelligent video analytics for civil and industrial operations.",
 };
 
 export const metadata: Metadata = pageMetadata({
@@ -166,7 +167,7 @@ export default function SolutionsPage() {
                 </Link>
               </Reveal>
 
-              {/* Further CIP solutions (Forest Surveillance, Pollution Monitoring) as 2-column cards */}
+              {/* Further CIP solutions as 2-column cards */}
               {criticalMoreItems.length > 0 && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {criticalMoreItems.map((item, i) => (
@@ -202,10 +203,10 @@ export default function SolutionsPage() {
           </section>
         )}
 
-        {/* 04 · Enterprise (Dark 2-Column Cards) */}
+        {/* 04 · Civil and Industrial Applications (Dark 2-Column Cards) */}
         {enterpriseGroup && enterpriseItems.length > 0 && (
           <section
-            id="enterprise"
+            id={solutionGroupId(enterpriseGroup.label)}
             aria-label={enterpriseGroup.label}
             className="relative w-full scroll-mt-24 bg-[#080f12] text-[#f5f6f6] py-16 lg:py-24"
           >

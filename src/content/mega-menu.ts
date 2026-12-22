@@ -401,6 +401,12 @@ export const megaMenuData: Record<MegaMenuTab, DomainMenuData> = {
             description: "Layered ground and aerial protection for critical installations",
             href: "/solutions/critical-infrastructure-protection",
           },
+        ],
+      },
+      {
+        id: "enterprise",
+        label: "Civil and Industrial Applications",
+        items: [
           {
             title: "Forest Surveillance",
             description: "AI-driven satellite, aerial and terrain intelligence for forest monitoring",
@@ -411,12 +417,6 @@ export const megaMenuData: Record<MegaMenuTab, DomainMenuData> = {
             description: "Aerial gas, air quality and water sampling for environmental monitoring",
             href: "/solutions/pollution-monitoring",
           },
-        ],
-      },
-      {
-        id: "enterprise",
-        label: "Enterprise",
-        items: [
           {
             title: "Facial Recognition",
             description: "High-throughput contactless biometric identity checkpoints",
