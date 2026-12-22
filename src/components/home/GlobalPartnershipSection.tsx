@@ -1,14 +1,11 @@
 "use client";
 
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
 import Image from "next/image";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 import MarkerPopup from "./global-map/MarkerPopup";
 import { countryMarkers, type CountryMarker } from "./global-map/markers";
-
-/** 3D globe (three.js): client only, loaded when the section approaches the viewport on md+ screens. */
-const Globe3D = dynamic(() => import("./global-map/Globe3D"), { ssr: false });
+import type { Globe3DProps } from "./global-map/Globe3D";
 
 // Partner logos, in Figma display order (7 per row from md up: 14 logos = 2 equal rows; 2 per row on mobile).
 const partners = [
@@ -62,6 +59,8 @@ export default function GlobalPartnershipSection() {
   const [globeWanted, setGlobeWanted] = useState(false);
   const [globeReady, setGlobeReady] = useState(false);
   const [globeFailed, setGlobeFailed] = useState(false);
+  // 3D globe component (three.js), loaded in the browser when the section approaches the viewport.
+  const [Globe3D, setGlobe3D] = useState<ComponentType<Globe3DProps> | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const markerRefs = useRef<Record<string, SVGGElement | null>>({});
@@ -104,6 +103,18 @@ export default function GlobalPartnershipSection() {
       wide.removeEventListener("change", update);
     };
   }, []);
+
+  useEffect(() => {
+    if (!globeWanted || !nearView || Globe3D || globeFailed) return;
+    // Not next/dynamic: Cloudflare's next-on-pages cannot resolve a lazy chunk nested in the
+    // home page's own lazy sections ("async__chunk_N is not defined" on the edge). Next inlines
+    // `typeof window` per bundle, so this import() is dropped from the server bundle entirely.
+    if (typeof window !== "undefined") {
+      import("./global-map/Globe3D")
+        .then((m) => setGlobe3D(() => m.default))
+        .catch(() => setGlobeFailed(true));
+    }
+  }, [globeWanted, nearView, Globe3D, globeFailed]);
 
   /** Flat map only: is the marker inside the visible width of the section? (Narrow screens crop the map.) */
   const isOnScreen = (id: string) => {
@@ -210,7 +221,7 @@ export default function GlobalPartnershipSection() {
       data-node-id="354:2941"
     >
       {/* 1a. 3D globe (md+, motion allowed, WebGL). Fades in over the flat map once its first frame is drawn. */}
-      {globeWanted && nearView && !globeFailed && (
+      {Globe3D && globeWanted && !globeFailed && (
         <div
           className={`absolute inset-0 select-none transition-opacity duration-700 ${globeReady ? "opacity-100" : "opacity-0"}`}
           role="region"

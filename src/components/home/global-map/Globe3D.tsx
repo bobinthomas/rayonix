@@ -8,7 +8,8 @@
  * Markers and the popup are HTML in an overlay, positioned every frame from the globe's rotation
  * (written through refs, never React state).
  *
- * Load this file only through next/dynamic with ssr:false: it imports three at module level.
+ * Load this file only in the browser (GlobalPartnershipSection imports it inside a `typeof window`
+ * check): it imports three at module level.
  */
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
