@@ -4,6 +4,7 @@ import Image from "next/image";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 import ScrollGradientText from "@/components/ui/ScrollGradientText";
 import CTAButton from "@/components/ui/CTAButton";
+import TrueFocus from "@/components/ui/TrueFocus";
 
 export default function BattlespaceSection() {
   return (
@@ -38,10 +39,18 @@ export default function BattlespaceSection() {
               as="span"
               className="text-[#f5f6f6]"
             />{" "}
-            <span className="fx-jitter inline-block">
-              <span className="integrated-gradient font-bold">Integrated</span>
-            </span>
-            <span className="text-[#e22328] font-bold">.</span>
+            {/* TrueFocus (React Bits): static red corner brackets around the single word */}
+            <TrueFocus
+              sentence="Integrated"
+              className="focus-inline font-bold text-[#f5f6f6]"
+              focusStyle="brackets"
+              borderColor="#e22328"
+              cornerSize={18}
+              borderWidth={3}
+              blurAmount={0}
+              animationDuration={0.5}
+            />
+            <span className="ml-[0.18em] text-[#e22328] font-bold">.</span>
           </h2>
         </div>
 
