@@ -4,8 +4,9 @@ import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu } from "lucide-react";
+import { ChevronDown, Menu, Search } from "lucide-react";
 import MobileMenu from "./MobileMenu";
+import SearchOverlay from "./SearchOverlay";
 import MegaMenu, { MegaMenuTab } from "./MegaMenu";
 
 const COMPANY_PREFIXES = [
@@ -45,6 +46,8 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
   const [activeMegaTab, setActiveMegaTab] = useState<MegaMenuTab | null>(null);
   const [displayTab, setDisplayTab] = useState<MegaMenuTab>("subsurface");
   const headerRef = useRef<HTMLDivElement>(null);
@@ -95,8 +98,33 @@ export default function Header() {
     }
   };
 
+  const openSearch = () => {
+    if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+    setActiveMegaTab(null);
+    setSearchOpen(true);
+  };
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+    searchButtonRef.current?.focus({ preventScroll: true });
+  };
+
+  // Ctrl+K / Cmd+K opens site search
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+        setActiveMegaTab(null);
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   const isMenuOpen = activeMegaTab !== null;
-  const showHeader = isHeaderVisible || isMenuOpen || mobileMenuOpen;
+  const showHeader = isHeaderVisible || isMenuOpen || mobileMenuOpen || searchOpen;
   const isTabHighlighted = (tab: MegaMenuTab) =>
     activeMegaTab !== null ? activeMegaTab === tab : activeRouteTab === tab;
 
@@ -457,6 +485,20 @@ export default function Header() {
                   />
                 </button>
               </div>
+
+              {/* Search (far right) */}
+              <button
+                ref={searchButtonRef}
+                type="button"
+                onClick={openSearch}
+                aria-haspopup="dialog"
+                aria-expanded={searchOpen}
+                aria-label="Search the site"
+                title="Search (Ctrl+K)"
+                className="-mr-2 p-2 inline-flex items-center justify-center text-[#f5f6f6] hover:text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-[#e22328] rounded-[2px] transition-colors"
+              >
+                <Search className="w-[18px] h-[18px]" />
+              </button>
             </div>
 
             {/* Mobile Menu Trigger */}
@@ -496,6 +538,9 @@ export default function Header() {
           </div>
         </div>
       </div>
+
+      {/* Site search (rendered outside the transformed header so it covers the viewport) */}
+      <SearchOverlay isOpen={searchOpen} onClose={closeSearch} />
 
       {/* Mobile Menu Drawer */}
       <MobileMenu
