@@ -520,4 +520,85 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
       primary: { label: "Connect With Us", href: "mailto:info@rayonix.in?subject=Warrior%20Drone%20Buddy%20enquiry" },
     },
   },
+
+  // Solutions Doc (16mBA-4w2lZTEs-7auhw283O2V0qBjuVm6eGO2jCL9rQ), "Critical Infrastructure" tab.
+  "critical-infrastructure-protection": {
+    layout: "v2",
+    seo: {
+      title: "Critical Infrastructure Protection — Integrated Ground & Aerial Security | Solutions | Rayonix",
+      description:
+        "Layered protection against ground intrusions and aerial threats through integrated detection and response systems.",
+    },
+    hero: {
+      eyebrow: "Integrated Ground & Aerial Security",
+      headline: ["Two Domains.", "One Integrated Security Ecosystem."],
+      intro:
+        "Layered protection against ground intrusions and aerial threats through integrated detection and response systems.",
+      cta: { label: "Explore capabilities", href: "#critical-infrastructure-protection-capabilities" },
+      image: {
+        src: "/assets/solutions/critical-infrastructure-protection/hero.webp",
+        alt: "Offshore platform inside a layered protective dome tracking an approaching aerial threat",
+      },
+      badge: "Solution: Critical Infrastructure Protection // Ground & Aerial Security",
+    },
+    overview: {
+      heading: "Every Threat. One Integrated Security Framework.",
+      paragraphs: [
+        "Combining electronic intrusion detection, digital fencing and counter-drone technologies to strengthen perimeter security across critical installations.",
+      ],
+    },
+    stats: [
+      {
+        value: "3–6 m",
+        label: "Intrusion Detection Precision",
+        body: "Pinpoint localisation of fence disturbances through V-ALERT.",
+      },
+      {
+        value: "Up to 4 km",
+        label: "Counter-Drone Coverage",
+        body: "Long-range electronic countermeasures against hostile drones.",
+      },
+      {
+        value: "360°",
+        label: "Aerial Threat Coverage",
+        body: "Fixed jamming systems designed for all-direction protection.",
+      },
+    ],
+    capabilitiesEyebrow: "Core Capabilities",
+    capabilities: {
+      image: {
+        src: "/assets/solutions/critical-infrastructure-protection/capabilities.webp",
+        alt: "Layered counter-drone coverage: hard-kill interceptor and netcatcher ranges, soft-kill RF jamming up to 4+ km",
+        fit: "contain",
+      },
+      items: [
+        {
+          title: "Pinpoint Intrusion Detection",
+          body: "Localising perimeter disturbances with 3–6 m detection precision through independent sensor alarms.",
+        },
+        {
+          title: "Digital Electric Fencing",
+          body: "High-voltage deterrence with continuous wire-break monitoring.",
+        },
+        {
+          title: "RF Jamming & GNSS Spoofing",
+          body: "Electronic countermeasures against unauthorised drone operations.",
+        },
+        {
+          title: "Net-Based Drone Capture",
+          body: "Physical interception of hostile drones while minimising collateral damage.",
+        },
+      ],
+    },
+    // The v2 layout has no Value Proposition section; drop the one from the older generated copy.
+    valueProposition: undefined,
+    cta: {
+      heading: "Protection from Every Direction.",
+      text: "Integrated ground and aerial defence for critical installations.",
+      primary: {
+        label: "Request a demo",
+        href: "mailto:info@rayonix.in?subject=Critical%20Infrastructure%20Protection%20demo%20request",
+      },
+    },
+  },
 };

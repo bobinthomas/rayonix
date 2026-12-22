@@ -26,7 +26,9 @@ const SOLUTION_IMAGES: Record<string, string> = {
   "/solutions/foliage-penetration": "/assets/banners/solution-foliage-penetration.webp",
   "/solutions/warrior-drone-buddy": "/assets/banners/solution-warrior-drone-buddy.webp",
   "/solutions/critical-infrastructure-protection":
-    "/assets/banners/solution-critical-infrastructure-protection.webp",
+    "/assets/solutions/critical-infrastructure-protection/hero.webp",
+  "/solutions/forest-surveillance": "/assets/solutions/forest-surveillance/hero.webp",
+  "/solutions/pollution-monitoring": "/assets/solutions/pollution-monitoring/hero.webp",
   "/solutions/facial-recognition": "/assets/banners/solution-facial-recognition.webp",
   "/solutions/video-analytics": "/assets/banners/solution-video-analytics.webp",
 };
@@ -57,7 +59,7 @@ export default function SolutionsPage() {
     imageSrc: SOLUTION_IMAGES[item.href] ?? "/assets/banners/solution-iccs.webp",
   }));
 
-  const criticalItem = criticalInfraGroup?.items[0];
+  const [criticalItem, ...criticalMoreItems] = criticalInfraGroup?.items ?? [];
   const enterpriseItems = enterpriseGroup?.items ?? [];
 
   return (
@@ -163,6 +165,39 @@ export default function SolutionsPage() {
                   </div>
                 </Link>
               </Reveal>
+
+              {/* Further CIP solutions (Forest Surveillance, Pollution Monitoring) as 2-column cards */}
+              {criticalMoreItems.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {criticalMoreItems.map((item, i) => (
+                    <Reveal key={item.href} delay={0.12 + i * 0.08}>
+                      <Link
+                        href={item.href}
+                        prefetch={false}
+                        className="group relative block w-full aspect-[16/10] rounded-[4px] overflow-hidden border border-[#d5dadc] bg-[#10181c] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328]"
+                      >
+                        <Image
+                          src={SOLUTION_IMAGES[item.href] ?? "/assets/banners/solution-critical-infrastructure-protection.webp"}
+                          alt={item.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        />
+                        <div
+                          className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
+                          aria-hidden="true"
+                        />
+                        <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col items-start gap-2.5">
+                          <span className="inline-block bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 text-[11px] font-medium text-[#f5f6f6]">
+                            {criticalInfraGroup.label}
+                          </span>
+                          <h3 className="type-h3 text-white">{item.title}</h3>
+                        </div>
+                      </Link>
+                    </Reveal>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
         )}

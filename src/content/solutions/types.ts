@@ -56,10 +56,11 @@ export interface SolutionPageContent {
   capabilitiesEyebrow?: string;
 
   capabilities: {
-    heading: string;
+    /** Omitted when the doc gives none: only the eyebrow is shown. */
+    heading?: string;
     items: SolutionItem[];
-    /** v2: visual beside the list. Falls back to the template image. */
-    image?: { src: string; alt: string };
+    /** v2: visual beside the list. Falls back to the template image. `fit: "contain"` shows a diagram uncropped. */
+    image?: { src: string; alt: string; fit?: "contain" };
     /** v2: optional video beside the list instead of a static image. */
     video?: { src: string; poster?: string };
   };

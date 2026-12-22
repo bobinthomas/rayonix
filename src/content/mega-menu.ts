@@ -398,8 +398,18 @@ export const megaMenuData: Record<MegaMenuTab, DomainMenuData> = {
         items: [
           {
             title: "Critical Infrastructure Protection",
-            description: "Automated perimeter defence, drone surveillance, and asset protection",
+            description: "Layered ground and aerial protection for critical installations",
             href: "/solutions/critical-infrastructure-protection",
+          },
+          {
+            title: "Forest Surveillance",
+            description: "AI-driven satellite, aerial and terrain intelligence for forest monitoring",
+            href: "/solutions/forest-surveillance",
+          },
+          {
+            title: "Pollution Monitoring",
+            description: "Aerial gas, air quality and water sampling for environmental monitoring",
+            href: "/solutions/pollution-monitoring",
           },
         ],
       },

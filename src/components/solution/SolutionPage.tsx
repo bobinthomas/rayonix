@@ -89,10 +89,11 @@ function ListWithVisual({
   nodeId,
 }: {
   items: SolutionItem[];
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; fit?: "contain" };
   video?: { src: string; poster?: string };
   nodeId?: string;
 }) {
+  const contain = image.fit === "contain";
   return (
     <div className="flex flex-col gap-10 lg:flex-row lg:items-stretch lg:gap-20" data-node-id={nodeId}>
       <ol className="flex-1 min-w-0 border-b border-[#253035]">
@@ -100,7 +101,7 @@ function ListWithVisual({
           <ApplicationItem key={item.title} item={item} index={idx + 1} />
         ))}
       </ol>
-      <div className="relative w-full aspect-[16/10] lg:aspect-auto lg:w-[560px] lg:shrink-0 rounded-[8px] overflow-hidden border border-[#253035] bg-[#10181c]">
+      <div className={`relative w-full aspect-[16/10] lg:aspect-auto lg:w-[560px] lg:shrink-0 rounded-[8px] overflow-hidden border border-[#253035] ${contain ? "bg-black" : "bg-[#10181c]"}`}>
         {video ? (
           <video
             src={video.src}
@@ -118,7 +119,7 @@ function ListWithVisual({
             alt={image.alt}
             fill
             sizes="(min-width: 1024px) 560px, 100vw"
-            className="object-cover object-center"
+            className={`${contain ? "object-contain p-4" : "object-cover"} object-center`}
           />
         )}
         <div className="absolute bottom-4 left-4 size-4 border-b-2 border-l-2 border-[#e22328] pointer-events-none" aria-hidden="true" />
@@ -311,16 +312,19 @@ export default function SolutionPage({ content }: { content: SolutionPageContent
         {/* 02 · Key Capabilities */}
         <Reveal>
         <section
-          className={`relative w-full py-16 lg:py-24 ${v2 ? "bg-[#080f12] text-[#f5f6f6]" : "bg-[#f4f5f7] text-[#080f12]"}`}
+          id={`${content.slug}-capabilities`}
+          className={`relative w-full scroll-mt-24 py-16 lg:py-24 ${v2 ? "bg-[#080f12] text-[#f5f6f6]" : "bg-[#f4f5f7] text-[#080f12]"}`}
           aria-label="Key capabilities"
           data-node-id="838:817"
         >
           <div className="max-w-[1280px] mx-auto w-full px-6 sm:px-8 flex flex-col gap-10 lg:gap-14">
             <div className="flex flex-col gap-3 pt-2">
               <Eyebrow>{content.capabilitiesEyebrow ?? "Key Capabilities"}</Eyebrow>
-              <h2 className={`type-h2 ${v2 ? "text-[#f5f6f6]" : "text-[#080f12]"}`}>
-                {capabilities.heading}
-              </h2>
+              {capabilities.heading && (
+                <h2 className={`type-h2 ${v2 ? "text-[#f5f6f6]" : "text-[#080f12]"}`}>
+                  {capabilities.heading}
+                </h2>
+              )}
             </div>
             {v2 ? (
               <ListWithVisual
