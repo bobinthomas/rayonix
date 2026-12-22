@@ -24,7 +24,7 @@ const FOCUS_Y = 0.57;
 /** Globe radius as a multiple of the section width (large = flatter horizon). */
 const RADIUS_PER_WIDTH = 0.72;
 /** Atmosphere shell size relative to the globe. */
-const ATMO_SCALE = 1.07;
+const ATMO_SCALE = 1.03;
 
 // ---- Motion ------------------------------------------------------------------------------
 /** Time to turn from one marker to the next. */
@@ -149,7 +149,7 @@ const ATMO_FRAG = /* glsl */ `
     // Back faces of the shell: brightest right at the globe's limb, fading outwards.
     float t = clamp(-vN.z / uZEdge, 0.0, 1.0);
     // Thin bright rim plus a soft haze.
-    float i = pow(t, 14.0) * 0.9 + pow(t, 2.2) * 0.38;
+    float i = pow(t, 6.0) * 0.9 + pow(t, 2.0) * 0.25;
     gl_FragColor = vec4(uAtmo, i);
   }
 `;
