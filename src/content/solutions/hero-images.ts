@@ -16,8 +16,8 @@ export const solutionHeroImages: Record<string, { src: string; alt: string }> = 
     alt: "IED Detection Solution banner",
   },
   "warrior-drone-buddy": {
-    src: "/assets/banners/solution-warrior-drone-buddy.webp",
-    alt: "Warrior Drone Buddy banner",
+    src: "/assets/banners/solution-warrior-drone-buddy-launch.webp",
+    alt: "Soldier hand-launching the Warrior Drone Buddy UAV in the field",
   },
   gmts: {
     src: "/assets/banners/solution-gmts.webp",

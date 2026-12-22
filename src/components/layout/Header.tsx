@@ -47,7 +47,8 @@ export default function Header() {
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  // Element to refocus when search closes (the icon that opened it, or whatever had focus for Ctrl+K)
+  const searchReturnFocusRef = useRef<HTMLElement | null>(null);
   const [activeMegaTab, setActiveMegaTab] = useState<MegaMenuTab | null>(null);
   const [displayTab, setDisplayTab] = useState<MegaMenuTab>("subsurface");
   const headerRef = useRef<HTMLDivElement>(null);
@@ -98,25 +99,28 @@ export default function Header() {
     }
   };
 
-  const openSearch = () => {
+  const openSearch = (trigger?: HTMLElement | null) => {
     if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
+    searchReturnFocusRef.current =
+      trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null);
     setActiveMegaTab(null);
     setSearchOpen(true);
   };
 
   const closeSearch = () => {
     setSearchOpen(false);
-    searchButtonRef.current?.focus({ preventScroll: true });
+    searchReturnFocusRef.current?.focus({ preventScroll: true });
   };
+
+  const openSearchRef = useRef(openSearch);
+  openSearchRef.current = openSearch;
 
   // Ctrl+K / Cmd+K opens site search
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (leaveTimerRef.current) clearTimeout(leaveTimerRef.current);
-        setActiveMegaTab(null);
-        setSearchOpen(true);
+        openSearchRef.current();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -488,9 +492,8 @@ export default function Header() {
 
               {/* Search (far right) */}
               <button
-                ref={searchButtonRef}
                 type="button"
-                onClick={openSearch}
+                onClick={(e) => openSearch(e.currentTarget)}
                 aria-haspopup="dialog"
                 aria-expanded={searchOpen}
                 aria-label="Search the site"
@@ -501,8 +504,18 @@ export default function Header() {
               </button>
             </div>
 
-            {/* Mobile Menu Trigger */}
-            <div className="md:hidden flex items-center">
+            {/* Mobile: Search + Menu Trigger */}
+            <div className="md:hidden flex items-center gap-1">
+              <button
+                type="button"
+                onClick={(e) => openSearch(e.currentTarget)}
+                aria-haspopup="dialog"
+                aria-expanded={searchOpen}
+                className="p-2 text-white hover:text-rayonix-accent focus:outline-none"
+                aria-label="Search the site"
+              >
+                <Search className="w-[22px] h-[22px]" />
+              </button>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
