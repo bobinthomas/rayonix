@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import TransformingHeading from "@/components/ui/TransformingHeading";
 
@@ -137,24 +137,142 @@ const partners = [
   { name: "Tyndall FX", file: "tyndall-fx" },
 ];
 
+/** Auto tour: each marker is highlighted with its popup in turn (west → east, array order). */
+const TOUR_STEP_MS = 3200;
+/** After a tap (touch has no mouseleave), the tapped marker stays open this long before the tour resumes. */
+const TAP_HOLD_MS = 6000;
+
+// Popup box in SVG user units (the map is scaled with the 1408-wide viewBox).
+const POPUP_W = 260;
+const POPUP_H = 96;
+
 export default function GlobalPartnershipSection() {
-  const [activeMarker, setActiveMarker] = useState<string | null>(null);
+  // Marker the visitor is pointing at, focusing or has tapped; pauses the tour.
+  const [userMarker, setUserMarker] = useState<string | null>(null);
+  const [tourIndex, setTourIndex] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const markerRefs = useRef<Record<string, SVGGElement | null>>({});
+  const tapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Popup side, measured on screen: the map is cropped (slice) on narrow screens, so the static
+  // `align` hint can push the popup off the edge.
+  const [popupAlign, setPopupAlign] = useState<CountryMarker["align"]>("center");
+
+  const touring = inView && !reducedMotion;
+  const activeMarker = userMarker ?? (touring ? countryMarkers[tourIndex].id : null);
+  const activePopup = countryMarkers.find((m) => m.id === activeMarker) ?? null;
+
+  // Run the tour only while the section is on screen.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.25 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  /** Is the marker inside the visible width of the section? (Narrow screens crop the map's sides.) */
+  const isOnScreen = (id: string) => {
+    const el = markerRefs.current[id];
+    const box = sectionRef.current?.getBoundingClientRect();
+    if (!el || !box) return true;
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    return x > box.left + 16 && x < box.right - 16;
+  };
+
+  useEffect(() => {
+    if (!touring || userMarker) return;
+    const id = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      setTourIndex((i) => {
+        // Next marker that is actually on screen; stay put if none is.
+        for (let step = 1; step <= countryMarkers.length; step++) {
+          const next = (i + step) % countryMarkers.length;
+          if (isOnScreen(countryMarkers[next].id)) return next;
+        }
+        return i;
+      });
+    }, TOUR_STEP_MS);
+    return () => clearInterval(id);
+  }, [touring, userMarker]);
+
+  // When the tour (re)starts, skip ahead if the current marker is cropped off screen (e.g. USA on phones).
+  useEffect(() => {
+    if (!touring) return;
+    setTourIndex((i) => {
+      if (isOnScreen(countryMarkers[i].id)) return i;
+      const first = countryMarkers.findIndex((m) => isOnScreen(m.id));
+      return first === -1 ? i : first;
+    });
+  }, [touring]);
+
+  // Place the popup so it stays inside the section horizontally.
+  useLayoutEffect(() => {
+    if (!activePopup) return;
+    const el = markerRefs.current[activePopup.id];
+    const box = sectionRef.current?.getBoundingClientRect();
+    const scale = svgRef.current?.getScreenCTM()?.a ?? 1;
+    if (!el || !box) return;
+    const r = el.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const half = (POPUP_W / 2) * scale;
+    if (x - half < box.left + 8) setPopupAlign("left");
+    else if (x + half > box.right - 8) setPopupAlign("right");
+    else setPopupAlign(activePopup.align ?? "center");
+  }, [activePopup]);
+
+  useEffect(() => () => {
+    if (tapTimer.current) clearTimeout(tapTimer.current);
+  }, []);
+
+  /** Visitor takes over: show this marker and continue the tour from it afterwards. */
+  const holdMarker = (id: string) => {
+    if (tapTimer.current) clearTimeout(tapTimer.current);
+    setUserMarker(id);
+    setTourIndex(countryMarkers.findIndex((m) => m.id === id));
+  };
+  const releaseMarker = () => {
+    if (tapTimer.current) clearTimeout(tapTimer.current);
+    setUserMarker(null);
+  };
+  // Touch fires mouseenter and click together, so a tap always opens (never toggles) and holds the popup.
+  const tapMarker = (id: string) => {
+    holdMarker(id);
+    tapTimer.current = setTimeout(() => {
+      tapTimer.current = null;
+      setUserMarker(null);
+    }, TAP_HOLD_MS);
+  };
 
   return (
     <section
+      ref={sectionRef}
       className="relative w-full min-h-[1060px] lg:min-h-[1340px] bg-[#071629] text-[#f5f6f6] pt-[96px] lg:pt-[116px] pb-[60px] overflow-hidden flex flex-col justify-between rounded-none"
       aria-label="Global Technology and Indian Defence Capability"
       data-node-id="354:2941"
     >
       {/* 1. Background 3D Sci-Fi World Map & Tactical Markers inside Unified SVG Coordinate Space
           Using World Map 2.png (1408x1369). The top portion (0-450px) naturally blends into #071629
-          providing organic dark breathing room for the header text. All 9 target markers are mathematically
-          locked to their exact continental landmasses in the shared 1408x1369 coordinate space. */}
+          providing organic dark breathing room for the header text. All markers are locked to their
+          continental landmasses in the shared 1408x1369 coordinate space. The whole SVG drifts slowly
+          (.map-drift) and an auto tour highlights each marker with its popup in turn. */}
       <div className="absolute inset-0 select-none overflow-hidden pointer-events-none">
         <svg
           viewBox="0 0 1408 1369"
           preserveAspectRatio="xMidYMin slice"
-          className="w-full h-full pointer-events-none"
+          ref={svgRef}
+          className="map-drift w-full h-full pointer-events-none"
           role="region"
           aria-label="Interactive Global Defence Network Map"
         >
@@ -174,42 +292,35 @@ export default function GlobalPartnershipSection() {
 
           {/* Pinned Tactical Markers — Coincident with map landmasses at all viewports */}
           {countryMarkers.map((marker) => {
-            const isHovered = activeMarker === marker.id;
+            const isActive = activeMarker === marker.id;
             return (
               <g
                 key={marker.id}
+                ref={(el) => {
+                  markerRefs.current[marker.id] = el;
+                }}
                 transform={`translate(${marker.origX}, ${marker.origY})`}
-                className={`cursor-pointer focus:outline-none group ${
-                  isHovered ? "is-active" : ""
-                }`}
+                className={`cursor-pointer focus:outline-none group ${isActive ? "is-active" : ""}`}
                 style={{ pointerEvents: "all" }}
                 role="button"
                 tabIndex={0}
                 aria-label={`${marker.country}: ${marker.role}`}
-                onMouseEnter={() => setActiveMarker(marker.id)}
-                onMouseLeave={() => setActiveMarker(null)}
-                onClick={() => setActiveMarker(isHovered ? null : marker.id)}
-                onFocus={() => setActiveMarker(marker.id)}
-                onBlur={() => setActiveMarker(null)}
+                onMouseEnter={() => holdMarker(marker.id)}
+                onMouseLeave={releaseMarker}
+                onClick={() => tapMarker(marker.id)}
+                onFocus={() => holdMarker(marker.id)}
+                onBlur={releaseMarker}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setActiveMarker(isHovered ? null : marker.id);
+                    tapMarker(marker.id);
                   }
                 }}
               >
                 <title>{`${marker.country}: ${marker.role}`}</title>
 
-                {/* Expanded hit target circle — 32px radius (64px diameter) with pointerEvents="all" */}
-                <circle
-                  r={32}
-                  fill="#000000"
-                  fillOpacity={0.001}
-                  style={{ pointerEvents: "all" }}
-                  onMouseEnter={() => setActiveMarker(marker.id)}
-                  onMouseLeave={() => setActiveMarker(null)}
-                  onClick={() => setActiveMarker(isHovered ? null : marker.id)}
-                />
+                {/* Expanded hit target circle — 32px radius (64px diameter) */}
+                <circle r={32} fill="#000000" fillOpacity={0.001} style={{ pointerEvents: "all" }} />
 
                 {/* SMIL Animated Radar Pulse Ring */}
                 <circle r={marker.isHQ ? 5 : 4} fill="#e22328" style={{ pointerEvents: "none" }}>
@@ -227,86 +338,99 @@ export default function GlobalPartnershipSection() {
                   />
                 </circle>
 
+                {/* Active: a wider "lock-on" ring that pulses while the marker is highlighted */}
+                {isActive && (
+                  <circle r={14} fill="none" stroke="#e22328" strokeWidth={1.5} style={{ pointerEvents: "none" }}>
+                    <animate attributeName="r" values="10; 34" dur="1.4s" repeatCount="indefinite" />
+                    <animate attributeName="stroke-opacity" values="0.9; 0" dur="1.4s" repeatCount="indefinite" />
+                  </circle>
+                )}
+
                 {/* Secondary Ring */}
                 <circle
-                  r={isHovered ? (marker.isHQ ? 11 : 9) : (marker.isHQ ? 8 : 6)}
+                  r={isActive ? (marker.isHQ ? 11 : 9) : (marker.isHQ ? 8 : 6)}
                   fill="#e22328"
-                  fillOpacity={marker.isHQ ? 0.35 : 0.2}
+                  fillOpacity={isActive ? 0.4 : marker.isHQ ? 0.35 : 0.2}
                   stroke="#e22328"
                   strokeWidth={1}
-                  strokeOpacity={marker.isHQ ? 0.9 : 0.6}
-                  className="transition-transform duration-200 [@media(hover:hover)]:group-hover:scale-125 motion-reduce:transform-none"
+                  strokeOpacity={isActive || marker.isHQ ? 0.9 : 0.6}
+                  className="transition-all duration-300 motion-reduce:transition-none"
                   style={{ pointerEvents: "none" }}
                 />
 
                 {/* Core Solid Red Target Dot */}
                 <circle
-                  r={isHovered ? (marker.isHQ ? 6 : 5) : (marker.isHQ ? 4.5 : 3.5)}
+                  r={isActive ? (marker.isHQ ? 6 : 5) : (marker.isHQ ? 4.5 : 3.5)}
                   fill="#e22328"
                   filter="url(#hud-glow-red)"
-                  className="transition-transform duration-200 [@media(hover:hover)]:group-hover:scale-125 motion-reduce:transform-none"
+                  className="transition-all duration-300 motion-reduce:transition-none"
                   style={{ pointerEvents: "none" }}
                 />
 
                 {/* Inner Center White Dot */}
-                <circle
-                  r={marker.isHQ ? 1.8 : 1.4}
-                  fill="#ffffff"
-                  fillOpacity={0.95}
-                  style={{ pointerEvents: "none" }}
-                />
+                <circle r={marker.isHQ ? 1.8 : 1.4} fill="#ffffff" fillOpacity={0.95} style={{ pointerEvents: "none" }} />
 
-                {/* Tactical Military HUD Tooltip via SVG foreignObject */}
-                {isHovered && (
-                  <foreignObject
-                    x={marker.align === "left" ? 0 : marker.align === "right" ? -180 : -90}
-                    y={-52}
-                    width={180}
-                    height={46}
-                    className="overflow-visible pointer-events-none"
-                  >
-                    <div className="relative bg-[#080f12]/95 backdrop-blur-md px-3.5 py-2 rounded-[2px] border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.85)] whitespace-nowrap select-none inline-flex items-center justify-between gap-2.5 w-full">
-                      {/* Corner Hairline Brackets */}
-                      <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-[#e22328]" />
-                      <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-[#e22328]" />
-                      <div className="absolute bottom-0 left-0 w-1.5 h-1.5 border-b border-l border-[#e22328]" />
-                      <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-[#e22328]" />
-
-                      {/* Header Row: Country Name + Status Indicator */}
-                      <div className="flex items-center justify-between gap-2 w-full">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full ${
-                              marker.isHQ ? "bg-[#e22328] animate-pulse" : "bg-[#e22328]"
-                            }`}
-                          />
-                          <span className="text-[13px] font-bold text-[#f5f6f6] tracking-wide uppercase font-sans">
-                            {marker.country}
-                          </span>
-                        </div>
-                        {marker.isHQ && (
-                          <span className="text-[9px] font-mono tracking-wider px-1 py-0.2 bg-[#e22328]/20 text-[#e22328] font-bold border border-[#e22328]/40 rounded-[2px]">
-                            HQ
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Downward Pointer Notch */}
-                      <div
-                        className={`absolute top-full w-2 h-2 -mt-1 bg-[#080f12] border-r border-b border-white/20 rotate-45 ${
-                          marker.align === "left"
-                            ? "left-6"
-                            : marker.align === "right"
-                            ? "right-6"
-                            : "left-1/2 -translate-x-1/2"
-                        }`}
-                      />
-                    </div>
-                  </foreignObject>
-                )}
               </g>
             );
           })}
+
+          {/* Popup layer: drawn after every marker so it always sits on top of neighbouring markers. */}
+          {activePopup && (
+            <g transform={`translate(${activePopup.origX}, ${activePopup.origY})`} style={{ pointerEvents: "none" }}>
+              {/* Tactical HUD popup (country + role) via SVG foreignObject; the box sits at the bottom of the
+                  foreignObject so the notch always touches the marker whatever the text height. */}
+              <foreignObject
+                x={popupAlign === "left" ? -24 : popupAlign === "right" ? -POPUP_W + 24 : -POPUP_W / 2}
+                y={-POPUP_H - 14}
+                width={POPUP_W}
+                height={POPUP_H}
+                className="overflow-visible pointer-events-none"
+                aria-hidden="true"
+              >
+                <div className="flex h-full w-full flex-col justify-end">
+                  <div
+                    key={activePopup.id}
+                    className="map-popup-in relative bg-[#080f12]/95 backdrop-blur-md px-3.5 py-2.5 rounded-[2px] border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.85)] select-none flex flex-col gap-1 w-full"
+                  >
+                    {/* Corner Hairline Brackets */}
+                    <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-[#e22328]" />
+                    <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-[#e22328]" />
+                    <div className="absolute bottom-0 left-0 w-1.5 h-1.5 border-b border-l border-[#e22328]" />
+                    <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-[#e22328]" />
+
+                    {/* Header Row: Country Name + HQ tag */}
+                    <div className="flex items-center justify-between gap-2 w-full">
+                      <div className="flex items-center gap-1.5">
+                        <span className={`w-1.5 h-1.5 rounded-full bg-[#e22328] ${activePopup.isHQ ? "animate-pulse" : ""}`} />
+                        <span className="text-[13px] font-bold text-[#f5f6f6] tracking-wide uppercase font-sans">
+                          {activePopup.country}
+                        </span>
+                      </div>
+                      {activePopup.isHQ && (
+                        <span className="text-[9px] font-mono tracking-wider px-1 bg-[#e22328]/20 text-[#e22328] font-bold border border-[#e22328]/40 rounded-[2px]">
+                          HQ
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Role */}
+                    <span className="text-[11px] leading-[15px] text-[#bdc4c8] font-sans">{activePopup.role}</span>
+
+                    {/* Downward Pointer Notch */}
+                    <div
+                      className={`absolute top-full w-2 h-2 -mt-1 bg-[#080f12] border-r border-b border-white/20 rotate-45 ${
+                        popupAlign === "left"
+                          ? "left-[20px]"
+                          : popupAlign === "right"
+                          ? "right-[20px]"
+                          : "left-1/2 -translate-x-1/2"
+                      }`}
+                    />
+                  </div>
+                </div>
+              </foreignObject>
+            </g>
+          )}
         </svg>
       </div>
 

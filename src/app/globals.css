@@ -191,6 +191,50 @@ body {
   }
 }
 
+/* Home "Global Technology" map: slow drift of the whole map + markers, and the marker popup entrance */
+@keyframes map-drift {
+  from {
+    transform: scale(1.04) translate3d(-1.2%, 0, 0);
+  }
+
+  to {
+    transform: scale(1.04) translate3d(1.2%, 0, 0);
+  }
+}
+
+.map-drift {
+  transform-origin: 50% 0;
+  animation: map-drift 48s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes map-popup-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.map-popup-in {
+  animation: map-popup-in 350ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-drift {
+    animation: none;
+    transform: none;
+  }
+
+  .map-popup-in {
+    animation: anim-fade 150ms ease both;
+  }
+}
+
 /* ---- Subtle motion system (GPU-only: opacity + transform) ---- */
 @keyframes anim-fade {
   from {
