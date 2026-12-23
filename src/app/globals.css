@@ -409,7 +409,7 @@ body {
 
 /* TrueFocus "Integrated.": each time the brackets lock in, a red/white/grey gradient sweeps across the word once.
    Rests on solid off-white at both ends, so there is no jump when the loop releases. The red full stop keeps its own colour. */
-.focus-gradient-once .focus-word {
+.focus-gradient-once .focus-gradient-text {
   background-image: linear-gradient(
     90deg,
     #f5f6f6 0%,
@@ -425,10 +425,15 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  /* Inline (not the flex item) so the painted area follows the font's full ascent/descent: descenders like the "g"
+     are not cut by the heading's tight line height, and the box TrueFocus measures for the brackets is unchanged. */
+  display: inline;
+  padding-bottom: 0.08em;
 }
 
-.focus-gradient-once[data-locked="true"] .focus-word {
-  animation: focus-gradient-sweep 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.45s 1 both;
+/* 3s sweep starting 0.45s into the lock; the lock holds 4.2s (TrueFocus animationDuration + pauseBetweenAnimations). */
+.focus-gradient-once[data-locked="true"] .focus-gradient-text {
+  animation: focus-gradient-sweep 3s cubic-bezier(0.65, 0, 0.35, 1) 0.45s 1 both;
 }
 
 @keyframes focus-gradient-sweep {
@@ -441,7 +446,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .focus-gradient-once[data-locked="true"] .focus-word {
+  .focus-gradient-once[data-locked="true"] .focus-gradient-text {
     animation: none;
   }
 }

@@ -49,17 +49,19 @@ export default function BattlespaceSection() {
               borderWidth={3}
               blurAmount={4}
               animationDuration={0.6}
-              pauseBetweenAnimations={2.4}
-              renderWord={(word) =>
-                word.endsWith(".") ? (
-                  <>
-                    {word.slice(0, -1)}
-                    <span className="text-[#e22328]">.</span>
-                  </>
-                ) : (
-                  word
-                )
-              }
+              pauseBetweenAnimations={3.6}
+              renderWord={(word) => (
+                <span className="focus-gradient-text">
+                  {word.endsWith(".") ? (
+                    <>
+                      {word.slice(0, -1)}
+                      <span className="text-[#e22328]">.</span>
+                    </>
+                  ) : (
+                    word
+                  )}
+                </span>
+              )}
             />
           </h2>
         </div>
