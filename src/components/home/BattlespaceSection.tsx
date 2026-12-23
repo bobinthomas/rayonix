@@ -39,18 +39,28 @@ export default function BattlespaceSection() {
               as="span"
               className="text-[#f5f6f6]"
             />{" "}
-            {/* TrueFocus (React Bits): static red corner brackets around the single word */}
+            {/* TrueFocus (React Bits): brackets loop a focus lock on "Integrated." (full stop inside, in red) */}
             <TrueFocus
-              sentence="Integrated"
+              sentence="Integrated."
               className="focus-inline font-bold text-[#f5f6f6]"
               focusStyle="brackets"
               borderColor="#e22328"
               cornerSize={18}
               borderWidth={3}
-              blurAmount={0}
-              animationDuration={0.5}
+              blurAmount={4}
+              animationDuration={0.6}
+              pauseBetweenAnimations={2.4}
+              renderWord={(word) =>
+                word.endsWith(".") ? (
+                  <>
+                    {word.slice(0, -1)}
+                    <span className="text-[#e22328]">.</span>
+                  </>
+                ) : (
+                  word
+                )
+              }
             />
-            <span className="ml-[0.18em] text-[#e22328] font-bold">.</span>
           </h2>
         </div>
 

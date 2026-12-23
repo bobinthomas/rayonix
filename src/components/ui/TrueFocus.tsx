@@ -2,9 +2,10 @@
 
 /**
  * TrueFocus (React Bits, JS + CSS variant), ported to TypeScript.
- * Adds an optional `className` on the container; otherwise matches the upstream source.
+ * Rayonix additions: optional `className` and `renderWord`, and a "focus lock" loop when the
+ * sentence has a single word (brackets spread out while the word blurs, then lock back in).
  */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { motion, useReducedMotion, type Transition } from "motion/react";
 import "./TrueFocus.css";
 
@@ -37,6 +38,8 @@ export interface TrueFocusProps {
   borderWidth?: number;
   unfocusedOpacity?: number;
   className?: string;
+  /** Custom rendering of each word's content (e.g. colour a trailing full stop). */
+  renderWord?: (word: string, index: number) => ReactNode;
 }
 
 const TrueFocus = ({
@@ -57,6 +60,7 @@ const TrueFocus = ({
   borderWidth = 3,
   unfocusedOpacity = 1,
   className,
+  renderWord,
 }: TrueFocusProps) => {
   const words = sentence.split(separator).filter((word) => word.trim() !== "");
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -70,6 +74,27 @@ const TrueFocus = ({
   const transition: Transition = spring
     ? { type: "spring", visualDuration: duration, bounce: 0.38 }
     : { duration, ease: SMOOTH_EASE };
+
+  // Single word: nothing to move between, so loop a focus lock instead (release -> lock -> hold).
+  const singleWordLoop = words.length === 1 && !manualMode && !reduceMotion;
+  const [locked, setLocked] = useState(true);
+
+  useEffect(() => {
+    if (!singleWordLoop) {
+      setLocked(true);
+      return;
+    }
+    let timer: ReturnType<typeof setTimeout>;
+    const step = (nextLocked: boolean) => {
+      setLocked(nextLocked);
+      timer = setTimeout(
+        () => step(!nextLocked),
+        (nextLocked ? animationDuration + pauseBetweenAnimations : animationDuration) * 1000,
+      );
+    };
+    step(false);
+    return () => clearTimeout(timer);
+  }, [singleWordLoop, animationDuration, pauseBetweenAnimations]);
 
   useEffect(() => {
     if (manualMode || words.length < 2) return;
@@ -117,13 +142,16 @@ const TrueFocus = ({
     height: focusRect.height * focusScale,
   };
 
+  // While released, the brackets sit further out (spread) and fade slightly.
+  const gap = FRAME_GAP + (locked ? 0 : cornerSize);
+  const cornerOpacity = locked ? 1 : 0.55;
   const corners: Record<Corner, { x: number; y: number }> | null = frame && {
-    "top-left": { x: frame.x - FRAME_GAP, y: frame.y - FRAME_GAP },
-    "top-right": { x: frame.x + frame.width + FRAME_GAP - cornerSize, y: frame.y - FRAME_GAP },
-    "bottom-left": { x: frame.x - FRAME_GAP, y: frame.y + frame.height + FRAME_GAP - cornerSize },
+    "top-left": { x: frame.x - gap, y: frame.y - gap },
+    "top-right": { x: frame.x + frame.width + gap - cornerSize, y: frame.y - gap },
+    "bottom-left": { x: frame.x - gap, y: frame.y + frame.height + gap - cornerSize },
     "bottom-right": {
-      x: frame.x + frame.width + FRAME_GAP - cornerSize,
-      y: frame.y + frame.height + FRAME_GAP - cornerSize,
+      x: frame.x + frame.width + gap - cornerSize,
+      y: frame.y + frame.height + gap - cornerSize,
     },
   };
 
@@ -169,7 +197,7 @@ const TrueFocus = ({
       )}
 
       {words.map((word, index) => {
-        const isActive = index === activeIndex;
+        const isActive = index === activeIndex && locked;
         return (
           <span
             key={index}
@@ -187,7 +215,7 @@ const TrueFocus = ({
               if (manualMode) setCurrentIndex(index);
             }}
           >
-            {word}
+            {renderWord ? renderWord(word, index) : word}
           </span>
         );
       })}
@@ -217,7 +245,7 @@ const TrueFocus = ({
                 key={corner}
                 className={`corner ${corner}`}
                 initial={{ ...corners[corner], opacity: 0 }}
-                animate={{ ...corners[corner], opacity: 1 }}
+                animate={{ ...corners[corner], opacity: cornerOpacity }}
                 transition={transition}
               />
             ))}
