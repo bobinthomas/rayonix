@@ -60,19 +60,9 @@ export default function TransformingHeading({
     return classes;
   }, [segments]);
 
-  // Check prefers-reduced-motion
-  const prefersReducedMotion = useMemo(() => {
-    if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }, []);
-
+  // The scramble changes letters in place with no movement across the screen,
+  // so it also runs under prefers-reduced-motion (gentle motion, not none).
   const runTransformAnimation = () => {
-    if (prefersReducedMotion) {
-      setDisplayText(fullText);
-      setCharStates(new Array(fullText.length).fill(true));
-      return;
-    }
-
     if (animFrameRef.current) clearInterval(animFrameRef.current);
 
     const length = fullText.length;
@@ -161,7 +151,7 @@ export default function TransformingHeading({
       observer.disconnect();
       if (animFrameRef.current) clearInterval(animFrameRef.current);
     };
-  }, [fullText, speed, scrambleTicks, prefersReducedMotion]);
+  }, [fullText, speed, scrambleTicks]);
 
   return (
     <Component

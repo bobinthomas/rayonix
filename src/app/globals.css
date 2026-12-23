@@ -299,7 +299,7 @@ body {
   }
 
   .reveal {
-    transition: opacity 200ms ease;
+    transition: opacity 500ms ease;
     transform: none;
   }
 
@@ -445,11 +445,6 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .focus-gradient-once[data-locked="true"] .focus-gradient-text {
-    animation: none;
-  }
-}
 
 /* 17 Jitterbug — nervous analogue jitter: skews, jumps and dropped frames */
 .fx-jitter {
@@ -489,20 +484,13 @@ body {
   /* Firefox */
 }
 
-/* Accessibility: Honor prefers-reduced-motion */
+/* Accessibility: prefers-reduced-motion means gentle motion, not none.
+   Components above swap slides, parallax and drift for fades under this query,
+   and the JS turns off auto-advancing carousels, the globe tour and smooth
+   scrolling. Colour, opacity and in-place effects (the hero video, the
+   "Integrated." focus, counters) keep running, so no global kill switch. */
 @media (prefers-reduced-motion: reduce) {
-  [data-gradient-text] {
-    background: none !important;
-    color: #f5f6f6 !important;
-    -webkit-text-fill-color: #f5f6f6 !important;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
   }
 }

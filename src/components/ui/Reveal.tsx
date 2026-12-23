@@ -13,8 +13,9 @@ interface RevealProps {
 /**
  * Fades a block up once it scrolls into view. Renders visible by default, so
  * server output and no-JS visitors see the full content. Only blocks that start
- * below the fold are hidden, and only after mount. Reduced-motion users are
- * never hidden. Animation is opacity + transform only, so layout does not shift.
+ * below the fold are hidden, and only after mount. Reduced-motion users
+ * get a plain fade with no slide (see .reveal in globals.css). Animation is
+ * opacity + transform only, so layout does not shift.
  */
 export default function Reveal({ children, as: Tag = "div", className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLElement | null>(null);
@@ -22,7 +23,6 @@ export default function Reveal({ children, as: Tag = "div", className = "", dela
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     if (el.getBoundingClientRect().top >= window.innerHeight * 0.92) {
       el.dataset.reveal = "hidden";

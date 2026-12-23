@@ -167,7 +167,7 @@ export default function Header() {
         onMouseLeave={handleCloseMegaMenu}
         onKeyDown={handleKeyDown}
         onBlur={handleBlur}
-        className={`fixed top-0 left-0 right-0 min-[700px]:top-4 min-[700px]:left-4 min-[700px]:right-4 z-50 transform transition-transform duration-[240ms] ease-[cubic-bezier(0.23,1,0.32,1)] will-change-transform ${
+        className={`fixed top-0 left-0 right-0 min-[700px]:top-4 min-[700px]:left-4 min-[700px]:right-4 z-50 transform transition-transform motion-reduce:transition-none duration-[240ms] ease-[cubic-bezier(0.23,1,0.32,1)] will-change-transform ${
           !showHeader
             ? "-translate-y-[calc(100%+20px)]"
             : isScrolled
@@ -540,7 +540,7 @@ export default function Header() {
         >
           {/* Inner sliding container */}
           <div
-            className={`w-full transform transition-transform duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] will-change-transform ${
+            className={`w-full transform transition-transform motion-reduce:transition-none duration-[220ms] ease-[cubic-bezier(0.23,1,0.32,1)] will-change-transform ${
               isMenuOpen ? "translate-y-0" : "-translate-y-full"
             }`}
           >

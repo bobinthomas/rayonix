@@ -31,13 +31,8 @@ export default function AnimatedCounter({
     const displayEl = displayRef.current;
     if (typeof window === "undefined" || !el) return;
 
-    // Respect reduced motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      if (displayEl) {
-        displayEl.textContent = `${prefix}${target.toLocaleString("en-US")}${suffix}`;
-      }
-      return;
-    }
+    // Counting is a number change, not movement, so it also runs under
+    // prefers-reduced-motion (the site uses gentle motion there, not none).
 
     const obj = { val: 0 };
     let tween: gsap.core.Tween | null = null;

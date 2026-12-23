@@ -67,8 +67,10 @@ const TrueFocus = ({
   const [focusRect, setFocusRect] = useState<Rect | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  // Under prefers-reduced-motion the focus still runs (it moves the brackets a
+  // few pixels in place); only the springy overshoot is dropped.
   const reduceMotion = useReducedMotion();
-  const duration = reduceMotion ? 0 : animationDuration;
+  const duration = animationDuration;
   const activeIndex = words.length ? currentIndex % words.length : -1;
   const spring = easing === "spring" && !reduceMotion;
   const transition: Transition = spring
@@ -76,7 +78,7 @@ const TrueFocus = ({
     : { duration, ease: SMOOTH_EASE };
 
   // Single word: nothing to move between, so loop a focus lock instead (release -> lock -> hold).
-  const singleWordLoop = words.length === 1 && !manualMode && !reduceMotion;
+  const singleWordLoop = words.length === 1 && !manualMode;
   const [locked, setLocked] = useState(true);
 
   useEffect(() => {

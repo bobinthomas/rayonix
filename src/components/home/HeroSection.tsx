@@ -1,11 +1,15 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import CTAButton from "@/components/ui/CTAButton";
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const userPausedRef = useRef(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const sectionEl = sectionRef.current;
@@ -14,10 +18,11 @@ export default function HeroSection() {
 
     // Poster image is the LCP element. The video is attached only after the page
     // has loaded and the main thread is idle, so it never competes with critical
-    // resources. Skipped entirely for reduced-motion and data-saver users.
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // resources. Skipped for data-saver users. It also plays under
+    // prefers-reduced-motion (the site uses gentle motion there), and the pause
+    // button below lets anyone stop it.
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (reducedMotion || saveData) return;
+    if (saveData) return;
 
     let observer: IntersectionObserver | undefined;
     let idleId: number | undefined;
@@ -33,7 +38,10 @@ export default function HeroSection() {
         : "/assets/videos/website-hero-web.mp4";
       videoEl.addEventListener(
         "playing",
-        () => videoEl.classList.remove("opacity-0"),
+        () => {
+          videoEl.classList.remove("opacity-0");
+          setVideoReady(true);
+        },
         { once: true }
       );
       videoEl.play().catch(() => {});
@@ -43,7 +51,7 @@ export default function HeroSection() {
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              videoEl.play().catch(() => {});
+              if (!userPausedRef.current) videoEl.play().catch(() => {});
             } else {
               videoEl.pause();
             }
@@ -87,6 +95,20 @@ export default function HeroSection() {
       observer?.disconnect();
     };
   }, []);
+
+  const toggleVideo = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    if (videoEl.paused) {
+      userPausedRef.current = false;
+      videoEl.play().catch(() => {});
+      setPaused(false);
+    } else {
+      userPausedRef.current = true;
+      videoEl.pause();
+      setPaused(true);
+    }
+  };
 
   const handleScrollToNext = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
@@ -157,6 +179,18 @@ export default function HeroSection() {
         </CTAButton>
       </div>
       </div>
+
+      {videoReady && (
+        <button
+          type="button"
+          onClick={toggleVideo}
+          aria-label={paused ? "Play background video" : "Pause background video"}
+          aria-pressed={paused}
+          className="absolute z-30 right-4 bottom-4 sm:right-8 sm:bottom-8 size-11 grid place-items-center rounded-[4px] border border-white/30 bg-black/40 text-[#f5f6f6] backdrop-blur-sm transition-colors duration-150 hover:border-[#e22328] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e22328]"
+        >
+          {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        </button>
+      )}
     </section>
   );
 }
