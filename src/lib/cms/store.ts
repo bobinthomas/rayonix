@@ -18,7 +18,7 @@ import type { CmsBlogPost, CmsCareerRole, CmsNewsStory, SiteSettings } from "./t
 /* -------------------------------------------------------------------------- */
 
 export const DEFAULT_SITE_SETTINGS: SiteSettings = {
-  careersEmail: "hr@rayonix.com",
+  careersEmail: "info@rayonix.in",
   newsletterEmail: CONTACT.email,
   demoEmail: CONTACT.email,
   brochureEmail: CONTACT.email,

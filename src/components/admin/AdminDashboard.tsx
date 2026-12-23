@@ -845,7 +845,7 @@ function SettingsManager({
         <h2 className="type-h4 text-[#f5f6f6]">Notification Emails</h2>
         <div>
           <label className={labelCls}>Careers Email</label>
-          <input type="email" value={form.careersEmail} onChange={set("careersEmail")} placeholder="hr@rayonix.com" className={inputCls} />
+          <input type="email" value={form.careersEmail} onChange={set("careersEmail")} placeholder="info@rayonix.in" className={inputCls} />
         </div>
         <div>
           <label className={labelCls}>Newsletter Email</label>

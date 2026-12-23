@@ -230,7 +230,7 @@ export const contacts: OfficeContact[] = [
       "Rayonix Tech Private Limited",
       "Kochi, Kerala, India",
     ],
-    email: "info@rayonix.com",
+    email: "info@rayonix.in",
   },
   {
     id: "office-australia",

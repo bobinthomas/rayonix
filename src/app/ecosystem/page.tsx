@@ -10,9 +10,9 @@ import { ECOSYSTEM_COMPANIES, ECOSYSTEM_HUB } from "@/content/ecosystem";
 import { contactHref } from "@/content/site";
 
 const ECOSYSTEM_IMAGES: Record<(typeof ECOSYSTEM_COMPANIES)[number]["slug"], string> = {
-  "x-labs": "/assets/ecosystem-x-labs.png",
-  "nexr-optronics": "/assets/ecosystem-nexr.png",
-  "mcray-xtend": "/assets/ecosystem-mcray-xtend.png",
+  "x-labs": "/assets/ecosystem-x-labs.webp",
+  "nexr-optronics": "/assets/ecosystem-nexr.webp",
+  "mcray-xtend": "/assets/ecosystem-mcray-xtend.webp",
 };
 
 export const metadata: Metadata = pageMetadata({

@@ -3,7 +3,7 @@ import { getSiteSettings } from "@/lib/cms/store";
 
 export const runtime = "edge";
 
-const CAREERS_RECIPIENT = "hr@rayonix.com";
+const CAREERS_RECIPIENT = "info@rayonix.in";
 const MAX_RESUME_BYTES = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_EXTENSIONS = /\.(pdf|doc|docx)$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -25,9 +25,9 @@ function arrayBufferToBase64(buf: ArrayBuffer): string {
  * POST /api/careers/apply
  *
  * Accepts multipart/form-data with candidate details and a resume file.
- * Sends email with attachment to hr@rayonix.com via Resend ONLY in production
+ * Sends email with attachment to info@rayonix.in via Resend ONLY in production
  * when RESEND_API_KEY is configured; in development/testing, logs the
- * application without emailing hr@rayonix.com.
+ * application without emailing info@rayonix.in.
  */
 export async function POST(request: NextRequest) {
   let form: FormData;
@@ -92,7 +92,7 @@ export async function POST(request: NextRequest) {
   const resendApiKey = process.env.RESEND_API_KEY;
   const isProd = process.env.NODE_ENV === "production";
 
-  // Do not send real emails to hr@rayonix.com while testing / in local dev.
+  // Do not send real emails to info@rayonix.in while testing / in local dev.
   if (!isProd || !resendApiKey) {
     console.log(
       `[careers/apply] test/dev mode — email suppressed (would send to ${recipient})\n${text}`

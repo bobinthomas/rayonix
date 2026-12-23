@@ -9,22 +9,22 @@ const subsidiaries = [
     name: "X Labs",
     description: "Inhouse - Research, innovation and technology development.",
     href: "/ecosystem/x-labs",
-    logo: "/assets/logo-xlabs.png",
-    hoverLogo: "/assets/logo-xlabs-hover.png",
+    logo: "/assets/logo-xlabs.webp",
+    hoverLogo: "/assets/logo-xlabs-hover.webp",
   },
   {
     name: "neXr Optronics",
     description: "Electro-optical systems manufacturing.",
     href: "/ecosystem/nexr-optronics",
-    logo: "/assets/logo-nexr.png",
-    hoverLogo: "/assets/logo-nexr-hover.png",
+    logo: "/assets/logo-nexr.webp",
+    hoverLogo: "/assets/logo-nexr-hover.webp",
   },
   {
     name: "Mcray Xtend",
     description: "Advanced UAV Manufacturing",
     href: "/ecosystem/mcray-xtend",
-    logo: "/assets/logo-mcray-xtend.png",
-    hoverLogo: "/assets/logo-mcray-xtend-hover.png",
+    logo: "/assets/logo-mcray-xtend.webp",
+    hoverLogo: "/assets/logo-mcray-xtend-hover.webp",
   },
 ];
 

@@ -1,6 +1,15 @@
 "use client";
 
 import { useRef, useEffect } from "react";
+import { pickVideoSrc, type VideoSources } from "@/lib/video-source";
+
+const ROBOTICS_VIDEO: VideoSources = {
+  av1: "/assets/videos/ai-robotics-web.av1.mp4",
+  h264: "/assets/videos/ai-robotics-web.mp4",
+  width: 1920,
+  height: 1080,
+  bitrate: 2_100_000,
+};
 
 export default function FieldDroneBanner() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -12,21 +21,30 @@ export default function FieldDroneBanner() {
     if (!video || !container) return;
 
     let isAttached = false;
+    let hasSrc = false;
+    let inView = false;
+    let disposed = false;
 
     // Use IntersectionObserver to lazy-load video source and play when approaching viewport
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          inView = entry.isIntersecting;
           if (entry.isIntersecting) {
             if (!isAttached) {
-              video.src = "/assets/videos/ai-robotics-web.mp4";
               isAttached = true;
+              const isMobile = window.matchMedia("(max-width: 767px)").matches;
+              pickVideoSrc(video, ROBOTICS_VIDEO, isMobile).then((src) => {
+                if (disposed) return;
+                video.src = src;
+                hasSrc = true;
+                if (inView) video.play().catch(() => {});
+              });
+            } else if (hasSrc) {
+              video.play().catch(() => {});
             }
-            video.play().catch(() => {});
-          } else {
-            if (isAttached) {
-              video.pause();
-            }
+          } else if (hasSrc) {
+            video.pause();
           }
         });
       },
@@ -39,6 +57,7 @@ export default function FieldDroneBanner() {
     observer.observe(container);
 
     return () => {
+      disposed = true;
       observer.disconnect();
     };
   }, []);

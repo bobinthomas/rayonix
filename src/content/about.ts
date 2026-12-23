@@ -35,14 +35,14 @@ export const LEADERS: Leader[] = [
     name: "RAVI JANARTHANAN",
     title: "Founder",
     bio: "A technology entrepreneur and ecosystem builder driving global technology partnerships, strategic collaborations and indigenous capability development.",
-    photo: { src: "/assets/ravi-janarthanan.png", alt: "Ravi Janarthanan, Founder" },
+    photo: { src: "/assets/ravi-janarthanan.webp", alt: "Ravi Janarthanan, Founder" },
     linkedin: null,
   },
   {
     name: "AMIT PANDE",
     title: "Co-Founder | Managing Director",
     bio: "A defence industry leader driving strategic growth, business expansion and operational excellence through institutional and industry partnerships.",
-    photo: { src: "/assets/amit-pande.png", alt: "Amit Pande, Co-Founder | Managing Director" },
+    photo: { src: "/assets/amit-pande.webp", alt: "Amit Pande, Co-Founder | Managing Director" },
     linkedin: null,
   },
 ];

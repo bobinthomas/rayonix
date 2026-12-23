@@ -44,7 +44,7 @@ export function OrganizationSchema() {
     contactPoint: [
       {
         "@type": "ContactPoint",
-        email: "info@rayonix.com",
+        email: "info@rayonix.in",
         contactType: "general",
         areaServed: ["IN", "AU"],
         availableLanguage: "English",

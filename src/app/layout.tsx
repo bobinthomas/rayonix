@@ -8,58 +8,13 @@ import { RequestModalProvider } from "@/components/ui/RequestModal";
 import { getSiteSettings } from "@/lib/cms/store";
 import "./globals.css";
 
+// Only the faces the site actually uses (400/500/700 upright). Every face listed
+// here is preloaded on every page, so unused weights and italics are left out.
 const gordita = localFont({
   src: [
-    {
-      path: "../../public/fonts/Gordita-Light.woff2",
-      weight: "300",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Gordita-Light-Italic.woff2",
-      weight: "300",
-      style: "italic",
-    },
-    {
-      path: "../../public/fonts/Gordita-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Gordita-Regular-Italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-    {
-      path: "../../public/fonts/Gordita-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Gordita-Medium-Italic.woff2",
-      weight: "500",
-      style: "italic",
-    },
-    {
-      path: "../../public/fonts/Gordita-Bold.woff2",
-      weight: "700",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Gordita-Bold-Italic.woff2",
-      weight: "700",
-      style: "italic",
-    },
-    {
-      path: "../../public/fonts/Gordita-Black.woff2",
-      weight: "900",
-      style: "normal",
-    },
-    {
-      path: "../../public/fonts/Gordita-Black-Italic.woff2",
-      weight: "900",
-      style: "italic",
-    },
+    { path: "../../public/fonts/Gordita-Regular.woff2", weight: "400", style: "normal" },
+    { path: "../../public/fonts/Gordita-Medium.woff2", weight: "500", style: "normal" },
+    { path: "../../public/fonts/Gordita-Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-sans",
   display: "swap",
