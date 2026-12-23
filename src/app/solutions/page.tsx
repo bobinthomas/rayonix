@@ -40,7 +40,7 @@ const GROUP_DESCRIPTIONS: Record<string, string> = {
   "critical-infra":
     "Multi-sensor perimeter defence, autonomous surveillance, and rapid threat assessment protecting strategic national and industrial assets.",
   enterprise:
-    "AI-driven forest surveillance, environmental and pollution monitoring, facial recognition and intelligent video analytics for civil and industrial operations.",
+    "AI-driven forest surveillance and environmental and pollution monitoring for civil and industrial operations.",
 };
 
 export const metadata: Metadata = pageMetadata({

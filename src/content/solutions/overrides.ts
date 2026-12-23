@@ -495,6 +495,11 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
     capabilitiesEyebrow: "Core Capabilities",
     capabilities: {
       heading: "On-Demand Tactical Aerial Observation.",
+      // Own image so the section keeps the original photo; the hero banner (hero-images.ts) is the launch photo.
+      image: {
+        src: "/assets/banners/solution-warrior-drone-buddy.webp",
+        alt: "Warrior Drone Buddy UAV in flight over forested hills",
+      },
       items: [
         {
           title: "Rapid Aerial Reconnaissance",

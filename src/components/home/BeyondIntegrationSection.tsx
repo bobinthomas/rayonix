@@ -4,7 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import CTAButton from "@/components/ui/CTAButton";
 
-const subsidiaries = [
+const subsidiaries: {
+  name: string;
+  description: string;
+  href: string;
+  logo: string;
+  hoverLogo: string;
+  logoBox?: string;
+  logoSizes?: string;
+}[] = [
   {
     name: "X Labs",
     description: "Inhouse - Research, innovation and technology development.",
@@ -23,8 +31,11 @@ const subsidiaries = [
     name: "Mcray Xtend",
     description: "Advanced UAV Manufacturing",
     href: "/ecosystem/mcray-xtend",
-    logo: "/assets/logo-mcray-xtend.webp",
-    hoverLogo: "/assets/logo-mcray-xtend-hover.webp",
+    logo: "/assets/logo-mcray-xtend-wide.webp",
+    hoverLogo: "/assets/logo-mcray-xtend-hover-wide.webp",
+    // Very wide wordmark: in the shared 160px box it rendered only ~31px tall.
+    logoBox: "w-[150px] sm:w-[330px] h-[29px] sm:h-[64px]",
+    logoSizes: "(min-width: 640px) 330px, 150px",
   },
 ];
 
@@ -84,12 +95,12 @@ export default function BeyondIntegrationSection() {
                     </p>
                   </div>
                   <div className="shrink-0 pt-1">
-                    <div className="relative w-[120px] sm:w-[160px] h-[44px] sm:h-[56px]">
+                    <div className={`relative ${item.logoBox ?? "w-[120px] sm:w-[160px] h-[44px] sm:h-[56px]"}`}>
                       <Image
                         src={item.logo}
                         alt={`${item.name} logo`}
                         fill
-                        sizes="160px"
+                        sizes={item.logoSizes ?? "160px"}
                         className="object-contain object-right grayscale opacity-75 transition-opacity duration-300 ease-out group-hover:opacity-0"
                       />
                       <Image
@@ -97,7 +108,7 @@ export default function BeyondIntegrationSection() {
                         alt=""
                         aria-hidden="true"
                         fill
-                        sizes="160px"
+                        sizes={item.logoSizes ?? "160px"}
                         className="object-contain object-right opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100"
                       />
                     </div>

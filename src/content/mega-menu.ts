@@ -417,16 +417,6 @@ export const megaMenuData: Record<MegaMenuTab, DomainMenuData> = {
             description: "Aerial gas, air quality and water sampling for environmental monitoring",
             href: "/solutions/pollution-monitoring",
           },
-          {
-            title: "Facial Recognition",
-            description: "High-throughput contactless biometric identity checkpoints",
-            href: "/solutions/facial-recognition",
-          },
-          {
-            title: "AI Video Analytics",
-            description: "Automated crowd density, loitering, and anomaly detection",
-            href: "/solutions/video-analytics",
-          },
         ],
       },
     ],
