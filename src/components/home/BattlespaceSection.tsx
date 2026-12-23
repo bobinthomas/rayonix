@@ -39,10 +39,10 @@ export default function BattlespaceSection() {
               as="span"
               className="text-[#f5f6f6]"
             />{" "}
-            {/* TrueFocus (React Bits): brackets loop a focus lock on "Integrated." (full stop inside, in red) */}
+            {/* TrueFocus (React Bits): brackets loop a focus lock on "Integrated." (full stop inside, in red); gradient sweeps once per lock */}
             <TrueFocus
               sentence="Integrated."
-              className="focus-inline font-bold text-[#f5f6f6]"
+              className="focus-inline focus-gradient-once font-bold text-[#f5f6f6]"
               focusStyle="brackets"
               borderColor="#e22328"
               cornerSize={18}

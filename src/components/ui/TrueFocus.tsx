@@ -185,7 +185,7 @@ const TrueFocus = ({
   } as CSSProperties;
 
   return (
-    <div className={`focus-container${className ? ` ${className}` : ""}`} ref={containerRef} style={frameStyle}>
+    <div className={`focus-container${className ? ` ${className}` : ""}`} ref={containerRef} style={frameStyle} data-locked={locked}>
       {focusStyle === "highlight" && shapes && (
         <motion.span
           className="focus-highlight"

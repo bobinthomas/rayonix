@@ -407,6 +407,45 @@ body {
   animation: integrated-gradient-shift 6s linear infinite;
 }
 
+/* TrueFocus "Integrated.": each time the brackets lock in, a red/white/grey gradient sweeps across the word once.
+   Rests on solid off-white at both ends, so there is no jump when the loop releases. The red full stop keeps its own colour. */
+.focus-gradient-once .focus-word {
+  background-image: linear-gradient(
+    90deg,
+    #f5f6f6 0%,
+    #f5f6f6 34%,
+    #e22328 43%,
+    #ffffff 50%,
+    #7f8a91 57%,
+    #f5f6f6 66%,
+    #f5f6f6 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.focus-gradient-once[data-locked="true"] .focus-word {
+  animation: focus-gradient-sweep 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.45s 1 both;
+}
+
+@keyframes focus-gradient-sweep {
+  from {
+    background-position: 100% 50%;
+  }
+  to {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-gradient-once[data-locked="true"] .focus-word {
+    animation: none;
+  }
+}
+
 /* 17 Jitterbug — nervous analogue jitter: skews, jumps and dropped frames */
 .fx-jitter {
   --ink: currentColor;
