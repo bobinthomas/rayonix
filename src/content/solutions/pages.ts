@@ -24,7 +24,7 @@ export const forestSurveillance: SolutionPageContent = {
     cta: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=Forest%20Monitoring%20demo%20request" },
     image: {
       src: "/assets/solutions/forest-surveillance/hero.webp",
-      alt: "Drones surveying dense forest canopy",
+      alt: "Surveillance drones tracking a movement path across dense forest canopy",
     },
     badge: "Solution: Forest Monitoring // Satellite, Aerial & Wildlife Intelligence",
   },
