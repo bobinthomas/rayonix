@@ -410,7 +410,7 @@ export const megaMenuData: Record<MegaMenuTab, DomainMenuData> = {
           {
             title: "Forest Monitoring",
             description: "Satellite, drone and AI intelligence for forest health and wildlife tracking",
-            href: "/solutions/forest-surveillance",
+            href: "/solutions/forest-monitoring",
           },
           {
             title: "Pollution Monitoring",

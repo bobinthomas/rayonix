@@ -28,7 +28,7 @@ const SOLUTION_IMAGES: Record<string, string> = {
   "/solutions/warrior-drone-buddy": "/assets/banners/solution-warrior-drone-buddy.webp",
   "/solutions/critical-infrastructure-protection":
     "/assets/solutions/critical-infrastructure-protection/hero.webp",
-  "/solutions/forest-surveillance": "/assets/solutions/forest-surveillance/hero.webp",
+  "/solutions/forest-monitoring": "/assets/solutions/forest-surveillance/hero.webp",
   "/solutions/pollution-monitoring": "/assets/solutions/pollution-monitoring/hero.webp",
   "/solutions/facial-recognition": "/assets/banners/solution-facial-recognition.webp",
   "/solutions/video-analytics": "/assets/banners/solution-video-analytics.webp",

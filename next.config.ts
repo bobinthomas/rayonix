@@ -60,6 +60,12 @@ const nextConfig: NextConfig = {
         "x-labs-swarm-d-loitering-munition",
         "australia-bilateral-integration-facility-canberra",
       ].map((slug) => ({ source: `/news/${slug}`, destination: "/news", statusCode: 301 })),
+      // Forest Surveillance page renamed Forest Monitoring (Website Content doc).
+      {
+        source: "/solutions/forest-surveillance",
+        destination: "/solutions/forest-monitoring",
+        statusCode: 301,
+      },
       {
         source: "/subsurface/command-intelligence",
         destination: "/subsurface/decide",
