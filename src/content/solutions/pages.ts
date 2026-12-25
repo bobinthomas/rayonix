@@ -9,46 +9,44 @@ import type { SolutionPageContent } from "./types";
 export const forestSurveillance: SolutionPageContent = {
   slug: "forest-surveillance",
   category: "Civil and Industrial Applications",
-  name: "Forest Surveillance",
+  name: "Forest Monitoring",
   layout: "v2",
   seo: {
-    title: "Forest Surveillance & Intelligence | Solutions | Rayonix",
+    title: "Forest Monitoring — Intelligent Forest Awareness | Solutions | Rayonix",
     description:
-      "An AI-driven forest surveillance solution combining satellite intelligence, aerial sensing and terrain analytics for continuous monitoring and early threat detection.",
+      "An integrated forest monitoring solution combining satellite intelligence, drone-based sensing and AI analytics for forest health assessment, vegetation monitoring and wildlife tracking.",
   },
   hero: {
-    eyebrow: "Forest Surveillance & Intelligence",
+    eyebrow: "Forest Monitoring & Intelligence",
     headline: ["Intelligent Monitoring.", "Complete Forest Awareness."],
     intro:
-      "An AI-driven forest surveillance solution combining satellite intelligence, aerial sensing and terrain analytics for continuous monitoring and early threat detection.",
-    cta: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=Forest%20Surveillance%20demo%20request" },
+      "An integrated forest monitoring solution combining satellite intelligence, drone-based sensing and AI analytics for forest health assessment, vegetation monitoring and wildlife tracking.",
+    cta: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=Forest%20Monitoring%20demo%20request" },
     image: {
       src: "/assets/solutions/forest-surveillance/hero.webp",
-      alt: "Surveillance drones tracking a movement path across dense forest canopy",
+      alt: "Drones surveying dense forest canopy",
     },
-    badge: "Solution: Forest Surveillance // Forest Surveillance & Intelligence",
+    badge: "Solution: Forest Monitoring // Satellite, Aerial & Wildlife Intelligence",
   },
   overview: {
     heading: "The Forest as a Connected System.",
     paragraphs: [
-      "Forest surveillance extends beyond conventional observation. By combining satellite imagery, LiDAR mapping, thermal sensing and AI analytics, Rayonix enables continuous monitoring and actionable environmental intelligence.",
+      "Combining satellite imagery, aerial sensing and intelligent analytics, Rayonix enables authorities to assess forest health, identify environmental anomalies, monitor wildlife movement and support informed forest management.",
     ],
   },
+  // Doc "Capability Highlights": title + description only, no figure label.
   stats: [
     {
-      value: "5,000 km²",
-      label: "Wide-Area Forest Monitoring",
-      body: "Continuous surveillance across extensive forest terrain.",
+      value: "Satellite Intelligence",
+      body: "Forest health and vegetation change assessment.",
     },
     {
-      value: "2 m × 2 m",
-      label: "Grid-Based Analysis",
-      body: "AI-powered monitoring of terrain and environmental anomalies.",
+      value: "Aerial Analytics",
+      body: "Automated tree counting, density and plant health analysis.",
     },
     {
-      value: "30–50 cm",
-      label: "High-Resolution Satellite Imagery",
-      body: "Optical satellite imagery for detailed terrain observation and change detection.",
+      value: "Wildlife Intelligence",
+      body: "Animal identification, population counting and movement tracking.",
     },
   ],
   capabilitiesEyebrow: "Core Capabilities",
@@ -60,29 +58,34 @@ export const forestSurveillance: SolutionPageContent = {
     },
     items: [
       {
-        title: "Continuous Surveillance",
-        body: "Wide-area monitoring through high-resolution satellite imagery and aerial sensing.",
+        title: "Forest Health Assessment",
+        body: "Monitor vegetation health, density and growth patterns through satellite-based NDVI analysis.",
       },
       {
-        title: "AI-Based Detection",
-        body: "Identification of human movement, group activity and temporary encampments.",
+        title: "Environmental Anomaly Detection",
+        body: "Identify and geotag vegetation disturbances and changes in forest health through periodic comparative analysis.",
       },
       {
-        title: "Terrain Intelligence",
-        body: "LiDAR mapping and 3D terrain modelling for environmental and movement analysis.",
+        title: "Vegetation Analytics",
+        body: "Enable automated tree counting, plant density assessment and plant vigour analysis through drone-based sensing.",
       },
       {
-        title: "Anomaly & Fire Detection",
-        body: "Identification of vegetation disturbances, unusual heat signatures and potential fire incidents.",
+        title: "Wildlife Identification & Counting",
+        body: "Detect, classify and count elephants, including differentiation between adults and calves.",
+      },
+      {
+        title: "Wildlife Movement Tracking",
+        body: "Monitor elephant movement and migration patterns across forest ranges and neighbouring districts to support human–wildlife conflict mitigation.",
       },
     ],
   },
   // Not used by the v2 layout.
   applications: { heading: "", items: [] },
+  // Closure CTA unchanged per the doc (only the mailto subject follows the new page name).
   cta: {
     heading: "From Forest Monitoring to Actionable Intelligence.",
     text: "Connect with our team to explore intelligent forest surveillance solutions.",
-    primary: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=Forest%20Surveillance%20demo%20request" },
+    primary: { label: "Book a demo", href: "mailto:info@rayonix.in?subject=Forest%20Monitoring%20demo%20request" },
   },
 };
 

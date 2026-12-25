@@ -141,7 +141,7 @@ function StatRows({ stats }: { stats: NonNullable<SolutionPageContent["stats"]> 
           >
             <dt className="flex flex-col gap-1 lg:w-1/2">
               <span className="type-h2 font-bold text-[#0d1417]">{s.value}</span>
-              <span className="type-small font-medium text-[#64748b]">{s.label}</span>
+              {s.label && <span className="type-small font-medium text-[#64748b]">{s.label}</span>}
             </dt>
             <dd className="type-body text-[#0d1417] lg:w-1/2 lg:max-w-[600px]">{s.body}</dd>
           </div>

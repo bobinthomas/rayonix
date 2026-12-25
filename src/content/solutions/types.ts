@@ -50,8 +50,8 @@ export interface SolutionPageContent {
   layout?: "v2";
   /** v2: centred statement under the full-bleed visual. Paragraphs render separately. */
   overview?: { heading: string; paragraphs: string[]; /** Decorative backdrop (shown at 30%). */ image?: string };
-  /** v2: white hairline stat rows (figure, label, description). */
-  stats?: { value: string; label: string; body: string }[];
+  /** v2: white hairline stat rows (figure, optional label, description). */
+  stats?: { value: string; label?: string; body: string }[];
   /** v2: eyebrow over the capabilities heading (default "Key Capabilities"). */
   capabilitiesEyebrow?: string;
 

@@ -40,9 +40,9 @@ export const solutionOverrides: Record<string, Partial<SolutionPageContent>> = {
         body: "Deployed across the Indian Army’s Northern and Eastern Commands, ICCS delivers integrated perimeter security across diverse terrains and operational environments.",
       },
       {
-        value: "18,000 Ft.",
-        label: "High-Altitude UAV Trials",
-        body: "Tested in demanding high-altitude environments, demonstrating its adaptability to challenging terrains and climatic conditions.",
+        value: "Multi-Sensor",
+        label: "Unified Surveillance Integration",
+        body: "Integration of wired and wireless cameras, infrared sensors and unattended ground sensors.",
       },
       {
         value: "Open Architecture",
